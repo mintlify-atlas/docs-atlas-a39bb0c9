@@ -1,0 +1,56 @@
+---
+title: "Plugin System Overview"
+description: "How Trail Sense's plugin system works and what plugins will be able to do."
+---
+
+Trail Sense plugins are external Android apps that Trail Sense can call to extend its functionality. Rather than building every possible data source into the app itself, the plugin system lets third-party apps contribute data — such as custom map layers — that Trail Sense then displays.
+
+<Warning>
+  Plugins are not yet available to end users. The plugin system is currently in development and has not been released. The information on these pages reflects the planned design and may change before the official release.
+</Warning>
+
+## How plugins work
+
+Trail Sense acts as the host. When it needs data from a plugin — for example, to display a custom map layer — it invokes the plugin's Android service and waits for the response. The plugin is responsible for fetching, processing, and caching its own data. Trail Sense does not manage caching on behalf of plugins.
+
+This model keeps Trail Sense's core small and offline-first while allowing plugins to connect to any data source they choose, including local files, paired devices, or network services (if the plugin itself handles connectivity).
+
+**Key characteristics of the communication model:**
+
+- Trail Sense calls the plugin when it determines data is needed (e.g., the user pans the map to a new region).
+- Plugins receive a request describing what data is needed (such as a geographic region or tile coordinates).
+- Plugins return data in a defined contract format (GeoJSON or a bitmap tile).
+- Plugins are expected to cache their responses to avoid redundant work or excessive downstream requests.
+- Trail Sense verifies the plugin's package signature before calling it.
+
+## What plugins can do
+
+The first release of the plugin system will focus on map layer plugins:
+
+<CardGroup cols={2}>
+  <Card title="GeoJSON layers" icon="draw-polygon" href="/plugins/map-layers">
+    Add vector geometry to the map — points, lines, and polygons with custom styling.
+  </Card>
+  <Card title="Tile layers" icon="table-cells" href="/plugins/map-layers">
+    Add raster image tiles to the map, such as satellite imagery or custom overlays.
+  </Card>
+</CardGroup>
+
+## Roadmap
+
+The 2026 roadmap includes the first official plugin release. Planned plugin types include:
+
+- **Map layer plugins** — GeoJSON (vector) and tile (raster) map layers
+- **Coordinate format plugins** — Custom coordinate display formats beyond the built-in options
+
+Additional plugin types may be added in future releases based on community feedback.
+
+## Registering a plugin
+
+A plugin registers itself with Trail Sense by implementing an Android service that responds to Trail Sense's IPC calls. Trail Sense discovers registered plugins by querying for services that declare the appropriate intent action.
+
+For details on implementing a map layer plugin, see the [Map Layer Plugins](/plugins/map-layers) page.
+
+<Note>
+  A sample plugin is included in the Trail Sense source code at `app/src/main/java/com/kylecorry/trail_sense/plugin/sample/`. It demonstrates the plugin registration model using `SamplePluginRegistration` and a sample service. You can use it as a starting point when the plugin API is officially released.
+</Note>

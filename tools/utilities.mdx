@@ -1,0 +1,412 @@
+---
+title: "Utilities"
+description: "Reference for all utility tools in Trail Sense, including measurement, conversion, information, and safety tools."
+---
+
+Trail Sense includes a collection of utility tools for measurement, calculation, information lookup, and safety. All tools work entirely offline.
+
+<CardGroup cols={2}>
+  <Card title="Measurement tools" icon="ruler">
+    Ruler, Magnifier, Clinometer, Cliff Height, Bubble Level
+  </Card>
+  <Card title="Conversion & calculation" icon="calculator">
+    Unit converter, Declination calculator, Ballistics, Temperature estimation
+  </Card>
+  <Card title="Information tools" icon="circle-info">
+    Clock, Notes, QR Code Scanner, Diagnostics
+  </Card>
+  <Card title="Communication & safety" icon="shield-halved">
+    Lightning Strike Distance, White Noise, Mirror Camera, Solar Panel Aligner, Triangulate Location
+  </Card>
+</CardGroup>
+
+---
+
+## Measurement tools
+
+<AccordionGroup>
+  <Accordion title="Ruler">
+    The Ruler tool measures small objects or distances on a paper map using your phone's screen.
+
+    **Measuring an object**
+
+    Place the object next to the ruler and tap the screen to mark the end. The measurement displays at the top of the screen.
+
+    By default, the ruler uses the distance units set in **Settings > Units**. Tap the units label at the top of the screen to toggle between centimeters and inches.
+
+    To move zero to the bottom of the ruler instead of the top, enable **Settings > Ruler > Reverse ruler direction**.
+
+    **Measuring distances on a map**
+
+    You need to know the map scale. Two scale formats are supported:
+
+    - **Ratio scale** — For scales like "1:62500", enter the ratio (From = 1, To = 62500).
+    - **Verbal scale** — For scales like "1 inch = 1 mile", enter each side of the scale.
+
+    Once the scale is set, measure the distance on the map and the real-world distance appears at the top of the screen.
+
+    **Calibration**
+
+    Most devices report screen size correctly. To verify, compare Trail Sense against a physical ruler.
+
+    If it is not accurate:
+
+    1. Go to **Settings > Ruler > Ruler scale** and set the value to 1.
+    2. Open the Ruler tool and measure 1 inch or 1 centimeter against a physical ruler.
+    3. Return to **Settings > Ruler > Ruler scale** and enter what Trail Sense measured.
+
+    For example, if Trail Sense showed 1.5 cm when you measured 1 cm, enter 1.5.
+
+    Enable the **Ruler** quick action on any tab to show or hide the ruler with a tap.
+  </Accordion>
+
+  <Accordion title="Magnifier">
+    The Magnifier uses your phone's camera to magnify close-up objects and text.
+
+    - **Zoom** — Drag the zoom slider at the bottom of the screen, or pinch to zoom with two fingers.
+    - **Focus mode** — Tap the focus button at the bottom-left to toggle between **Auto focus** (varying distances) and **Close-up focus** (locked for nearby objects and fine detail).
+    - **Torch** — Tap the torch button in the top-right to turn on the flashlight for better visibility.
+    - **Freeze image** — Tap the freeze button at the bottom-right to pause on the current frame for easier examination. Tap again to return to the live view.
+  </Accordion>
+
+  <Accordion title="Clinometer">
+    The Clinometer measures angles and inclination using your phone's accelerometer. It can measure slope steepness, estimate object heights, estimate distances to objects, and assess avalanche risk.
+
+    See the [Sensors guide](/tools/sensors#clinometer) for full instructions.
+  </Accordion>
+
+  <Accordion title="Cliff height">
+    The Cliff Height tool estimates how tall a cliff is by timing the fall of a small object.
+
+    <Steps>
+      <Step title="Ensure the area is safe">
+        Confirm there is no risk of landslides and no people or animals below the cliff.
+      </Step>
+      <Step title="Drop the object">
+        Drop a small rock or similar object down the cliff while holding the **Measure** button.
+      </Step>
+      <Step title="Release when the object lands">
+        Release the button when the object hits the bottom. The height displays at the top of the screen.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Only use this tool when it is safe to do so. Do not stand close to the cliff edge.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Bubble level">
+    The Bubble Level shows whether a surface is flat using your phone's accelerometer. Useful for leveling a tent, stove, or other gear.
+
+    See the [Sensors guide](/tools/sensors#bubble-level) for full instructions.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Conversion & calculation
+
+<AccordionGroup>
+  <Accordion title="Convert">
+    The Convert tool converts between measurement units across multiple categories. Swipe between tabs to access each category:
+
+    | Tab | What it converts |
+    |-----|-----------------|
+    | Coordinates | Between coordinate systems (auto-detects input format) |
+    | Distance | Length and distance units |
+    | Temperature | Celsius, Fahrenheit, Kelvin |
+    | Volume | Volume units |
+    | Weight | Mass and weight units |
+    | Time | Time units |
+
+    Enter the value, select the **From** and **To** units, and the result displays instantly.
+
+    Enable the **Convert** quick action on any tab to open a quick-convert sheet for coordinates, distance, and temperature.
+  </Accordion>
+
+  <Accordion title="Declination">
+    The Declination tool shows the magnetic declination for any location — the angular difference between magnetic north and true north. Use it to determine the correct declination to set on a physical compass.
+
+    Enter a location (defaults to your last known location) and the declination value displays at the top of the screen alongside a declination arrow like the one you would see on a paper map.
+
+    <Note>
+      Trail Sense's built-in compass can be configured to automatically adjust for declination in **Settings > Sensors > Compass**. See the [Settings guide](/tools/settings#sensors--compass) for details.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Ballistics">
+    The Ballistics tool provides calculators for hunters to assist with firearms. It includes three calculators:
+
+    **Scope** — Sight in a scope by calculating the required click adjustments.
+
+    - Enter the **adjustment per click** (listed on your scope's dials), **distance to target**, **windage miss**, and **elevation miss**.
+    - The required scope adjustment displays at the bottom.
+
+    **Ballistics** — Calculate bullet drop at a given distance (G1 drag model only).
+
+    - Enter the **sight-in range**, **scope height**, **muzzle velocity**, and **ballistic coefficient**.
+    - A table shows time, range, velocity, and drop at each distance.
+
+    **Energy** — Calculate the impact energy of a projectile.
+
+    - Enter the **muzzle velocity** and **bullet weight**.
+    - The impact energy displays at the bottom.
+
+    <Warning>
+      Always treat your firearm as loaded. Follow all local laws, regulations, and ethical guidelines. Ensure bullet energy is sufficient for the animal you plan to hunt.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Temperature estimation">
+    The Temperature Estimation tool estimates the temperature at a different elevation using the standard atmospheric lapse rate.
+
+    <Steps>
+      <Step title="Enter base values">
+        Tap **Autofill** to use your current location and sensor data, or manually enter the **Base elevation** and **Base temperature**.
+      </Step>
+      <Step title="Enter destination elevation">
+        Enter the **Destination elevation** where you want to estimate the temperature.
+      </Step>
+      <Step title="Read the result">
+        The estimated temperature at the destination elevation displays at the top of the screen.
+      </Step>
+    </Steps>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Information tools
+
+<AccordionGroup>
+  <Accordion title="Clock">
+    The Clock tool shows precise time derived from GPS satellites, which is useful when you need an accurate time reference without a network connection.
+
+    When you open the Clock tool, it shows your device's current time. Once a GPS fix is obtained, it automatically switches to GPS time. Tap the refresh icon in the top-right to manually refresh.
+
+    **Syncing your device clock**
+
+    <Steps>
+      <Step title="Tap 'Update system time'">
+        This opens a pop-up showing the current GPS time.
+      </Step>
+      <Step title="Note the time">
+        Write down the time shown.
+      </Step>
+      <Step title="Open device time settings">
+        Tap **OK** to open your device's time settings.
+      </Step>
+      <Step title="Enter the time and wait for the sync notification">
+        Enter the noted time and wait for the notification before saving.
+      </Step>
+      <Step title="Save">
+        Save the time update when the notification arrives.
+      </Step>
+    </Steps>
+
+    To switch to a digital clock display, disable **Analog clock** in the Clock tool's settings.
+  </Accordion>
+
+  <Accordion title="Notes">
+    The Notes tool stores plain text notes on your device for offline reference.
+
+    **Create or edit a note**
+
+    1. Tap **+** in the bottom-right corner to create a note, or tap an existing note to open it.
+    2. Edit the title and content.
+    3. Tap the checkmark button to save.
+
+    **Delete a note**
+
+    1. Tap the menu icon on the right side of the note in the list.
+    2. Tap **Delete**.
+
+    **Share a note as a QR code**
+
+    1. Tap the menu icon on the right side of the note.
+    2. Tap **QR code**.
+    3. Scan the QR code with another device to import the note, or take a screenshot for later.
+
+    <Note>
+      QR codes can only transfer the first 1,000 characters of a note.
+    </Note>
+
+    Enable the **Note** quick action on any tab to create a new note with a single tap.
+  </Accordion>
+
+  <Accordion title="QR code scanner">
+    The QR Code Scanner reads QR codes using your phone's camera. Point the camera at any QR code — the contents display automatically along with actions based on the content type.
+
+    | Content type | Available actions |
+    |-------------|-------------------|
+    | Location | Create a beacon, open in a map app, copy, delete |
+    | URL | Open in browser, copy, delete |
+    | Text | Create a note, copy, delete |
+
+    **Sharing data between Trail Sense devices**
+
+    Several tools can generate QR codes for sharing data: Beacons, Notes, and Navigation (your location). Scan these codes with the QR Code Scanner to import the data on another device.
+  </Accordion>
+
+  <Accordion title="Diagnostics">
+    The Diagnostics tool detects common issues that affect Trail Sense tools. Run it if something is not working as expected.
+
+    Trail Sense lists any detected warnings (yellow icon) or errors (red icon). Tap any item to see a description of the issue and steps to resolve it.
+
+    The tool can detect:
+
+    - Poor sensor accuracy
+    - Missing sensors
+    - Missing permissions
+    - Blocked notifications
+    - Accidental location or altitude overrides
+    - Restricted background access
+    - Disabled services
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Communication & safety
+
+<AccordionGroup>
+  <Accordion title="Lightning strike distance">
+    The Lightning Strike Distance tool calculates how far away a lightning strike is, helping you determine whether a storm is approaching or moving away.
+
+    <Steps>
+      <Step title="Tap the lightning icon">
+        Press it immediately after you see a lightning flash.
+      </Step>
+      <Step title="Tap the thunder icon">
+        Press it immediately after you hear the thunder.
+      </Step>
+      <Step title="Read the distance">
+        The distance to the strike displays at the top of the screen.
+      </Step>
+    </Steps>
+
+    If the strike is close enough to be dangerous, a warning appears. The bottom of the screen shows the previous strike distance — if the current distance is less than the previous one, the storm is likely approaching.
+
+    <Warning>
+      Seek shelter immediately if lightning is close. Do not rely on this tool as your sole safety measure during a storm.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="White noise">
+    The White Noise tool plays ambient sounds to help you fall asleep while camping or backpacking.
+
+    Tap the button to start or stop playback. A notification appears while the sound is playing — tap it at any time to stop.
+
+    **Sound selection** — Choose your preferred sound using the dropdown below the button. The selection is saved for future use.
+
+    **Sleep timer** — Enable the sleep timer switch and enter a duration. The white noise stops automatically when the timer runs out.
+
+    Enable the **White Noise** quick action on any tab to toggle playback with a single tap.
+  </Accordion>
+
+  <Accordion title="Mirror camera">
+    The Mirror Camera tool displays a mirrored front-camera preview, useful if you need to check your eyes, remove a splinter, or do any task that requires seeing your own face clearly.
+
+    A front-facing camera preview displays with white bars around it to provide light in dark environments. Zoom by pinching the screen or using the zoom slider.
+  </Accordion>
+
+  <Accordion title="Solar panel aligner">
+    The Solar Panel Aligner helps you position a portable solar panel at the optimal angle and orientation to maximize power generation while camping.
+
+    <Steps>
+      <Step title="Set the duration">
+        Tap **2h** to enter a custom duration, or tap **Today** to optimize for the rest of the day.
+      </Step>
+      <Step title="Place your phone on the solar panel">
+        Lay the phone flat on the panel surface.
+      </Step>
+      <Step title="Follow the on-screen arrows">
+        Rotate and tilt the panel in the direction the arrows indicate. A checkmark appears when the tilt or azimuth is correctly aligned. An estimated power output displays at the top of the screen.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Triangulate location">
+    The Triangulate Location tool determines coordinates using two known reference points. Use it when GPS is unavailable or to locate a distant landmark.
+
+    **Determine your location**
+
+    <Steps>
+      <Step title="Select 'My location'">
+        Choose this as the location to triangulate.
+      </Step>
+      <Step title="Enter the first reference point">
+        Enter the coordinates of a visible known location and record the direction from you to that location. Tap the camera icon next to the direction field to sight it using the camera.
+      </Step>
+      <Step title="Repeat for the second reference point">
+        Enter a second known location at least 60° apart from the first for best accuracy.
+      </Step>
+      <Step title="Read the result">
+        If your location can be determined, it displays at the top of the screen and on the map.
+      </Step>
+    </Steps>
+
+    **Determine a destination's location**
+
+    <Steps>
+      <Step title="Select 'Destination'">
+        Choose this as the location to triangulate.
+      </Step>
+      <Step title="Record your first position and direction">
+        Use your current GPS location and record the bearing to the destination. Tap the GPS icon next to the location field to use your current position.
+      </Step>
+      <Step title="Move to a second position">
+        Move at least 30 m / 100 ft from your first position. Your entries are saved while you move.
+      </Step>
+      <Step title="Record your second position and direction">
+        Repeat from your new location.
+      </Step>
+      <Step title="Read the result">
+        The destination coordinates display at the top if they can be determined.
+      </Step>
+    </Steps>
+
+    The map updates as you enter locations to show the intersection of the two bearing lines. Once you have a triangulated location, you can create a beacon, navigate to it, or share it via QR code, copy, or map app.
+
+    Tap **Reset** at the bottom of the screen to start over.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Battery
+
+<AccordionGroup>
+  <Accordion title="Battery monitor">
+    The Battery tool monitors battery consumption and helps you extend battery life in the field.
+
+    **Battery statistics**
+
+    The battery indicator shows the current percentage and, if supported by your device, the remaining capacity in mAh. Below that you can see the current charge or discharge rate. A warning appears if battery health is poor.
+
+    Trail Sense estimates how long until the battery is full or empty based on the last day of history.
+
+    **Battery history**
+
+    Tap the chart icon in the top-right to view the last day's battery percentage history. History is recorded approximately every hour. Disable this in **Settings > Battery > Battery log** if you do not need it.
+
+    **Running services**
+
+    Active Trail Sense services are listed below the battery statistics, showing how often they run and their estimated battery impact. Tap **X** next to any service to stop it.
+
+    A list of system settings that affect battery life is also shown. A red or yellow icon indicates an adjustable setting; tap it to open the system settings page.
+
+    **Power saving mode**
+
+    Enable **Power saving mode** on the Battery screen to stop background services (Backtrack, Weather) and switch to the black theme. Enable **Settings > Battery > Automatic power saving** to activate this automatically when the battery is low.
+
+    Enable the **Power Saving Mode** quick action on any tab to toggle it on or off quickly.
+
+    **Additional tips for conserving battery**
+
+    - Enable your phone's built-in battery saver.
+    - Reduce screen brightness.
+    - Turn on airplane mode when you do not need calls or data.
+    - Turn off the screen when not in use.
+  </Accordion>
+</AccordionGroup>

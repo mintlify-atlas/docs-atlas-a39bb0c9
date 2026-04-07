@@ -1,0 +1,133 @@
+---
+title: "Privacy"
+description: "Trail Sense collects no data, has no internet access, and stores everything locally on your device."
+---
+
+Trail Sense is designed with a strict no-data-collection policy. It does not use the internet in any way — all information comes directly from your phone's sensors, and no data ever leaves your device.
+
+<Note>
+  Trail Sense does not, and will never, use the internet. There are no analytics, no crash reporters, no telemetry, and no third-party SDKs that phone home.
+</Note>
+
+## What data is stored locally
+
+Trail Sense stores a small amount of data on your device to support app functionality. None of this data is transmitted anywhere.
+
+| Data | Where stored | Purpose |
+|---|---|---|
+| Altitude and pressure history (last 48 hours) | Local app storage | Used to calculate weather forecasts |
+| Last known location | App preferences | Allows faster load times and supports features when GPS is unavailable |
+| Beacons | Local SQLite database | Stores beacon names and coordinates |
+| Paths | Local SQLite database | Stores recorded path coordinates |
+
+## How to clear your data
+
+All data stored by Trail Sense is cleared when you clear the app's storage or uninstall the app.
+
+<Tabs>
+  <Tab title="Clear app storage">
+    <Steps>
+      <Step title="Open Android Settings">
+        Go to **Settings** on your Android device.
+      </Step>
+      <Step title="Navigate to app settings">
+        Go to **Apps** (or **Application Manager**) and find **Trail Sense** in the list.
+      </Step>
+      <Step title="Clear storage">
+        Tap **Storage**, then tap **Clear Storage** (or **Clear Data**). This removes all app data including beacons, paths, and preferences.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Clearing app storage permanently deletes all your beacons, paths, and settings. This cannot be undone. Export any important data before proceeding.
+    </Warning>
+  </Tab>
+
+  <Tab title="Uninstall the app">
+    <Steps>
+      <Step title="Open Android Settings">
+        Go to **Settings** on your Android device.
+      </Step>
+      <Step title="Navigate to app settings">
+        Go to **Apps** and find **Trail Sense** in the list.
+      </Step>
+      <Step title="Uninstall">
+        Tap **Uninstall**. All app data, including beacons, paths, preferences, and pressure history, is permanently deleted.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Permissions and your privacy
+
+Trail Sense requests access to sensitive device capabilities. Below is a full explanation of how each sensitive permission relates to your privacy.
+
+<AccordionGroup>
+  <Accordion title="Location (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION)">
+    **What it accesses:** Your device's GPS and network location.
+
+    **How it's used:** Navigation, weather sea-level pressure calibration, and astronomy calculations (sunrise/sunset times, moon phase).
+
+    **Privacy impact:** Your location is used only on-device. It is never transmitted, logged to any remote server, or shared with third parties. The last known location is stored in local app preferences to allow faster load times when GPS is unavailable.
+
+    **When denied:** You can set a mock location under **Settings > Sensors > GPS**. On Android 14 and higher, backtrack and weather monitoring will be unavailable due to Android OS constraints.
+  </Accordion>
+
+  <Accordion title="Background location (ACCESS_BACKGROUND_LOCATION)">
+    **What it accesses:** Your device's location while Trail Sense is not in the foreground.
+
+    **How it's used:** Allows sunset and sunrise alerts to use your current location when the app is not open. On some devices, also improves the reliability of backtrack and the weather monitor.
+
+    **Privacy impact:** Same as foreground location — your location is processed entirely on-device and never leaves it.
+
+    **When denied:** Sunset and sunrise alert times may be inaccurate if you travel while the app is closed.
+  </Accordion>
+
+  <Accordion title="Camera (CAMERA)">
+    **What it accesses:** Your device's camera hardware.
+
+    **How it's used:** The sighting compass, camera clinometer, Cloud Scanner, QR Code Scanner, and Photo Maps.
+
+    **Privacy impact:** Camera data is processed entirely on-device. No photos or video are transmitted or stored outside of Trail Sense's local storage.
+
+    **When denied:** The sighting compass, camera clinometer, and QR Code Scanner will not work. You can still use the Cloud Scanner and Photo Maps by selecting an existing photo from your gallery.
+  </Accordion>
+
+  <Accordion title="Physical activity (ACTIVITY_RECOGNITION)">
+    **What it accesses:** Your device's step counter (pedometer) sensor.
+
+    **How it's used:** Distance calculation in the pedometer tool.
+
+    **Privacy impact:** Step count data is processed on-device only and is never stored or transmitted beyond the app.
+
+    **When denied:** The pedometer tool will not work.
+  </Accordion>
+
+  <Accordion title="Notifications (POST_NOTIFICATIONS)">
+    **What it accesses:** The ability to display system notifications.
+
+    **How it's used:** Backtrack status, weather alerts, sunset/sunrise alerts, astronomy events, and the water boil timer.
+
+    **Privacy impact:** Notifications are generated on-device from local data. No notification content is sent to or logged by any external service.
+
+    **When denied:** Alerts will not be displayed and some background services may not function properly.
+  </Accordion>
+
+  <Accordion title="Alarms & reminders (SCHEDULE_EXACT_ALARM)">
+    **What it accesses:** The ability to trigger a notification at a precise time.
+
+    **How it's used:** The Clock tool (when updating system time) and sunset/sunrise alerts.
+
+    **Privacy impact:** Alarm scheduling is handled entirely by the Android OS using locally-computed times. No data is sent externally.
+
+    **When denied:** The clock and sunset alerts may be off by several minutes.
+  </Accordion>
+</AccordionGroup>
+
+## No internet access
+
+Trail Sense explicitly removes the `ACCESS_NETWORK_STATE` permission from its manifest. The app has no ability to make network requests. This is a deliberate architectural decision, not just a policy — the app cannot connect to the internet even if it wanted to.
+
+<Tip>
+  You can verify Trail Sense's permissions at any time by going to **Settings > Apps > Trail Sense > Permissions** on your Android device.
+</Tip>

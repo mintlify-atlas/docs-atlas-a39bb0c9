@@ -1,0 +1,178 @@
+---
+title: "Beacons"
+description: "Save locations as beacons and navigate to them later, share them with others, and organize them into groups."
+---
+
+The Beacons tool lets you save any location as a named beacon, then navigate to it from the compass. Beacons can be created manually, scanned from a QR code, or imported from a GPX file.
+
+## Creating a beacon
+
+<Steps>
+  <Step title="Open the creation menu">
+    Tap the **+** button in the bottom-right corner of the screen.
+  </Step>
+  <Step title="Choose a method">
+    Select **Beacon** to create one manually. See the sections below for QR code and GPX import options.
+  </Step>
+  <Step title="Enter a name">
+    Give the beacon a name.
+  </Step>
+  <Step title="Enter a location">
+    Type in coordinates, or tap the GPS icon next to the location field to use your current location.
+  </Step>
+  <Step title="Fill in optional fields">
+    Add any additional information you want to record.
+  </Step>
+  <Step title="Save">
+    Tap the checkmark button in the top-right corner.
+  </Step>
+</Steps>
+
+### Optional fields
+
+- **Elevation**: The elevation of the beacon. Tap the elevation icon to use your current elevation.
+- **Create at distance**: Place a beacon at a known distance and direction from a location. Toggle this on, then enter the distance and direction. The beacon will be placed at the specified distance and direction from the entered location.
+- **Group**: The group to add the beacon to. Tap a group and click **OK**.
+- **Color**: The color to use for the beacon marker.
+- **Icon**: The icon to use for the beacon.
+- **Notes**: Any notes to record about the beacon.
+
+### Creating from a QR code
+
+Beacons can be shared as QR codes from the beacon's menu. To create a beacon from a QR code:
+
+<Steps>
+  <Step title="Open the creation menu">
+    Tap the **+** button in the bottom-right corner.
+  </Step>
+  <Step title="Select QR code">
+    Tap **QR code**.
+  </Step>
+  <Step title="Scan the code">
+    Point your camera at the QR code you want to scan.
+  </Step>
+  <Step title="Review and save">
+    Any information from the QR code will be pre-filled. Complete any remaining fields and save.
+  </Step>
+</Steps>
+
+### Creating from a GPX file
+
+If you have locations saved in a GPX file, you can import them as beacons:
+
+<Steps>
+  <Step title="Open the creation menu">
+    Tap the **+** button in the bottom-right corner.
+  </Step>
+  <Step title="Select GPX file">
+    Tap **GPX file**.
+  </Step>
+  <Step title="Choose a file">
+    Select the GPX file from your device.
+  </Step>
+  <Step title="Confirm the import">
+    Uncheck any beacons you don't want to import, then tap **OK**.
+  </Step>
+</Steps>
+
+The beacons will be created in the currently open group.
+
+### Creating from OSM data
+
+You can export OpenStreetMap data as a GPX file using [Overpass Turbo](https://overpass-turbo.eu/) and then import it into Trail Sense.
+
+<Steps>
+  <Step title="Open Overpass Turbo">
+    Go to [overpass-turbo.eu](https://overpass-turbo.eu/) and adjust the map to the area you want to query.
+  </Step>
+  <Step title="Enter a query">
+    Enter your query. For example, use the [Peaks query](https://overpass-turbo.eu/s/1SVW) to find mountain peaks — change the `1000` in the query to your desired minimum elevation in meters.
+  </Step>
+  <Step title="Run and export">
+    Click **Run**, then **Export** and select **GPX**. Save the file to your device.
+  </Step>
+  <Step title="Import into Trail Sense">
+    Follow the GPX import steps above.
+  </Step>
+</Steps>
+
+## Viewing a beacon
+
+Beacons appear in the list with the distance from your current location. Tap a beacon to open its detail page, which shows:
+
+- Name
+- Location
+- Elevation
+- Distance from your current location
+- Historic high/low temperature (see the Climate guide)
+- Sunrise and sunset times for the beacon's location
+- Estimated tide near the beacon's location
+- Notes
+
+## Navigating to a beacon
+
+Open the beacon and tap the **Navigate** button at the bottom. This opens the Navigation tool with the beacon as the destination. Alternatively, tap the menu button on the beacon row and select **Navigate**.
+
+See the [Navigation](/tools/navigation) guide for details on using the navigation tool.
+
+## Beacon visibility
+
+Control which beacons appear on the Navigation and Photo Maps tools by tapping the eye icon on the right side of the beacon row.
+
+To show or hide all beacons in a group at once, tap the menu button on the group row and select **Show all** or **Hide all**.
+
+## Sharing a beacon
+
+Tap the menu button on a beacon row and select **Share...**, or open the beacon, tap the menu in the top-right, and choose **Share...**. Options include:
+
+- **Copy**: Copies the beacon details to your clipboard.
+- **QR code**: Shares a QR code for the beacon.
+- **Maps**: Shares the beacon to a maps application.
+- **Send**: Shares the beacon details to another app as text.
+
+## Editing a beacon
+
+Open the beacon and tap the edit button at the bottom, or tap the menu button on the beacon row and select **Edit**. The same fields from creation are available.
+
+## Deleting a beacon
+
+Tap the menu button on the beacon row and select **Delete**, or open the beacon, tap the menu in the top-right, and choose **Delete**.
+
+## Exporting beacons
+
+Open the group you want to export, tap the menu button in the top-right, and select **Export**. Uncheck any beacons to exclude, then tap **OK**. Beacons are exported as a GPX file.
+
+## Organizing beacons
+
+You can organize beacons into groups:
+
+- **Create a group**: Tap the **+** button in the bottom-right and select **Group**. Give it a name and tap **OK**.
+- **Add to a group**: Any beacon or group created while a group is open is added to that group.
+- **Move a beacon**: Tap the menu button on the beacon row, select **Move to**, and choose the target group.
+- **Rename a group**: Tap the menu button on the group row and select **Rename**.
+- **Delete a group**: Tap the menu button on the group row and select **Delete**. This also deletes all beacons within the group.
+
+## Searching for beacons
+
+Use the search bar at the top of the beacon list to search across the current group and all subgroups. Tap the menu button in the top-right and select **Sort** to sort beacons by distance, time, or name.
+
+## Last cell signal beacon
+
+If Backtrack is enabled and configured to record cell signal (**Settings > Paths > Record cell signal**), Trail Sense automatically creates a beacon for the last known location where you had a cell signal.
+
+- Disable this beacon in **Settings > Paths > Last signal beacon**.
+- To navigate to the nearest recorded cell signal location, tap the menu button in the top-right of the beacon list and select **Navigate to nearest cell signal**.
+
+## Settings
+
+- **Default beacon color**: The color pre-selected when creating a new beacon. Configure in **Settings > Beacons > Default beacon color**.
+
+## Quick action
+
+Enable the **Create Beacon** quick action in the tab settings. Tap the quick action button to create a beacon at your current location — the name is set to the current date and time. A notification at the bottom of the screen lets you view the new beacon immediately.
+
+## Widgets
+
+The following widgets can be placed on your device's home screen or viewed in-app:
+
+- **Nearby beacons**: Displays the beacons within 1 km (0.62 miles) of your location.

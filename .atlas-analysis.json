@@ -1,0 +1,102 @@
+{
+  "projectType": "saas",
+  "projectName": "Trail Sense",
+  "projectDescription": "An offline Android app that uses your phone's sensors to assist with wilderness navigation, weather forecasting, and survival situations.",
+  "theme": "almond",
+  "primaryColor": "#625e4d",
+  "lightColor": "#b2b0a2",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "getting-started/installation",
+              "getting-started/privacy"
+            ]
+          },
+          {
+            "group": "Navigation & Maps",
+            "pages": [
+              "tools/navigation",
+              "tools/beacons",
+              "tools/paths",
+              "tools/map",
+              "tools/photo-maps",
+              "tools/map-layers"
+            ]
+          },
+          {
+            "group": "Weather & Astronomy",
+            "pages": [
+              "tools/weather",
+              "tools/astronomy",
+              "tools/clouds",
+              "tools/climate"
+            ]
+          },
+          {
+            "group": "Survival & Safety",
+            "pages": [
+              "tools/survival-guide",
+              "tools/field-guide",
+              "tools/packing-lists",
+              "tools/flashlight-and-signals"
+            ]
+          },
+          {
+            "group": "Sensors & Utilities",
+            "pages": [
+              "tools/sensors",
+              "tools/utilities",
+              "tools/settings"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Plugins",
+            "pages": [
+              "plugins/overview",
+              "plugins/map-layers"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/guidelines",
+              "contributing/building"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Offline-first: no internet required for any functionality",
+    "Compass and GPS-based navigation with beacon support",
+    "Backtrack path recording and GPX import/export",
+    "Photo Maps: calibrate any photo as a navigable map",
+    "Barometric weather forecasting using pressure history",
+    "Astronomy tool: sun/moon times, eclipses, meteor showers",
+    "Survival guide with field guide for plants, animals, and mushrooms",
+    "Map layers: elevation, hillshade, slope, contours, tides, and more",
+    "Packing list planner with weight tracking",
+    "Privacy-focused: all data stays on-device"
+  ],
+  "publicApiSurface": [
+    "Plugin system: GeoJSON map layer plugins",
+    "Plugin system: Tile map layer plugins",
+    "GPX import/export for beacons and paths",
+    "CSV export for weather readings and packing lists",
+    "Geospatial PDF import/export for photo maps",
+    "Home screen widgets: Sun, Moon, Weather, Map, Backtrack, Location, Elevation, Nearby Beacons, Pressure"
+  ]
+}

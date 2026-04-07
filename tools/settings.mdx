@@ -1,0 +1,359 @@
+---
+title: "Settings"
+description: "Configure Trail Sense units, sensors, privacy, theme, backup, and per-tool settings."
+---
+
+Trail Sense settings are organized into several categories. Open them by tapping the settings icon in the top-right corner of the tool list, or by long-pressing any tool and selecting **Settings**.
+
+You can also enable the **Settings** quick action on any tab. Tapping it opens the settings page for the currently active tool; long-pressing it opens the main app settings.
+
+<Tip>
+  If Trail Sense crashes multiple times in a row, it enters **Safe Mode**. This disables map tile layers and opens to Settings by default, where you can disable any features causing the issue. Safe mode disables automatically after 20 seconds.
+</Tip>
+
+---
+
+## Units
+
+Adjust display units in **Settings > Units**. By default, units are set based on your device's language settings.
+
+<AccordionGroup>
+  <Accordion title="Units settings">
+    | Setting | Description |
+    |---------|-------------|
+    | **Distance** | Unit for distance measurements |
+    | **Pressure** | Unit for barometric pressure measurements |
+    | **Temperature** | Unit for temperature measurements |
+    | **Weight** | Unit for weight measurements |
+    | **Coordinate format** | Format for displaying geographic coordinates |
+    | **Location share map** | Link to use when sharing a location |
+    | **Use 24-hour format** | Whether to use a 24-hour clock |
+    | **Add leading zero to time** | Whether to display 01:00 instead of 1:00 |
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Sensors
+
+### Sensors > Compass
+
+Compass settings are in **Settings > Sensors > Compass**.
+
+<Note>
+  Some devices do not have a compass sensor. You can still set declination manually even without compass hardware.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="Azimuth">
+    The current compass direction (azimuth) is shown at the top of the compass settings. It updates in real time as you change settings, so you can see the effect immediately.
+  </Accordion>
+
+  <Accordion title="Calibrate">
+    The reported accuracy of the compass is shown here. If accuracy is low, tap this option to view calibration instructions.
+  </Accordion>
+
+  <Accordion title="Source">
+    Choose the sensor source Trail Sense uses to determine compass direction.
+
+    | Source | Description |
+    |--------|-------------|
+    | **Magnetometer + Gyro** | Default. Uses both the magnetometer and gyroscope. Less noisy. Provided by the phone manufacturer. |
+    | **Magnetometer** | Uses only the magnetometer. Provided by the phone manufacturer. |
+    | **Magnetometer + Gyro (Custom)** | Similar to Magnetometer + Gyro, but calculations are done by Trail Sense. Try this if the default source is not working correctly. |
+    | **Legacy (Trail Sense)** | Similar to Magnetometer, but calculations are done by Trail Sense. |
+    | **Legacy (Android)** | Provided by Android. Not recommended. Included for compatibility with older devices. |
+  </Accordion>
+
+  <Accordion title="Smoothing">
+    Increase smoothing to reduce noise in compass readings. With a gyroscope-enabled source, a value of 1 is recommended. Without a gyroscope, experiment with higher values until the compass moves smoothly when you rotate your phone.
+
+    <Warning>
+      Setting smoothing too high causes Trail Sense to ignore real compass changes.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="True north">
+    Enable **True north** to display true north instead of magnetic north. This adjusts the compass reading for magnetic declination and matches most maps.
+  </Accordion>
+
+  <Accordion title="Magnetic declination">
+    Magnetic declination is the difference between magnetic north and true north. Ensure this value is correct regardless of whether you are using true north or magnetic north.
+
+    - **Auto adjust declination** — Automatically adjusts declination based on your location. Recommended for most users.
+    - **Declination override** — Disable auto-adjust and enter a specific declination value manually. You can look this up on most maps or online. Tap **Set override from GPS** to calculate the value from your current location (sets it once only).
+  </Accordion>
+</AccordionGroup>
+
+### Sensors > GPS
+
+GPS settings are in **Settings > GPS**. Trail Sense uses all available GNSS systems if your phone supports them (GPS, GLONASS, Galileo, BeiDou).
+
+<AccordionGroup>
+  <Accordion title="Location source">
+    By default, **Auto adjust location** is enabled and your device's GPS determines your location.
+
+    Disable **Auto adjust location** to enable the **Location override** setting, which lets you manually set a fixed location (useful for testing or when GPS is unavailable).
+  </Accordion>
+
+  <Accordion title="Require satellite fix">
+    By default, Trail Sense requires at least 4 satellites to have a fix for a more accurate location. If you have trouble getting a location, disable this setting to allow a fix with fewer satellites or on devices that do not report satellite counts.
+  </Accordion>
+
+  <Accordion title="Cache">
+    Trail Sense caches your last known location to speed up certain tools. Use **Clear cache** in the GPS settings to temporarily clear this cache.
+  </Accordion>
+</AccordionGroup>
+
+### Sensors > Altimeter
+
+Altimeter settings are in **Settings > Sensors > Altimeter**. The current elevation is shown at the top and updates as you change settings.
+
+<AccordionGroup>
+  <Accordion title="Source">
+    | Source | Description |
+    |--------|-------------|
+    | **GPS + Barometer** | Default. Combines GPS and barometer. Works on most devices with a barometer. |
+    | **GPS** | Uses GPS only. Less accurate than GPS + Barometer. |
+    | **Barometer** | Uses the barometer only. More accurate than GPS alone, but drifts over time and requires calibration before use. |
+    | **DEM + Barometer** | Combines a digital elevation model with the barometer. |
+    | **DEM** | Uses a digital elevation model with your GPS coordinates to determine elevation. |
+    | **Manual** | Set the altitude manually. Useful when you know a fixed elevation that will not change. |
+  </Accordion>
+
+  <Accordion title="GPS + Barometer settings">
+    | Setting | Description |
+    |---------|-------------|
+    | **Force calibration interval** | Recalibrates using GPS at a set interval to compensate for barometer drift due to weather or location changes. |
+    | **Continuous calibration** | Continuously adjusts the barometer reading using GPS. Prefers the barometer but slightly corrects it using GPS. |
+    | **Reset calibration** | Resets the altimeter calibration. Useful when moving to a new location. |
+  </Accordion>
+
+  <Accordion title="GPS settings">
+    | Setting | Description |
+    |---------|-------------|
+    | **Samples** | Number of GPS samples used to determine altitude. More samples give a more accurate reading but take longer. |
+    | **NMEA elevation correction** | When enabled, uses the correction factor from the GPS. When disabled, uses Trail Sense's own correction factor, which may be more accurate. |
+  </Accordion>
+
+  <Accordion title="DEM settings">
+    | Setting | Description |
+    |---------|-------------|
+    | **Digital elevation model (DEM)** | Download and import a DEM file. Models are available in various sizes. Once imported, you can delete the source file. If no model is loaded, a low-accuracy built-in model is used. The DEM is not included in backups due to file size. |
+    | **Remove DEM** | Permanently deletes the imported DEM file. You will need to re-import a model to use DEM again. |
+  </Accordion>
+
+  <Accordion title="Barometer / manual settings">
+    | Setting | Description |
+    |---------|-------------|
+    | **Elevation override** | Manually set the elevation. When using the barometer source, this calibrates the barometer and changes as you move. |
+    | **Set override from GPS** | Sets the elevation override from your current GPS reading (sets it once only). |
+    | **Set override from barometer** | Sets the elevation override using the barometer and a known sea-level pressure (sets it once only). Only available on devices with a barometer. |
+  </Accordion>
+</AccordionGroup>
+
+### Sensors > Barometer
+
+Barometer settings are in **Settings > Sensors > Barometer**.
+
+If the Weather Monitor is enabled, a chart of barometric pressure history is shown. The colored line represents the calibrated pressure; the gray line represents the raw pressure. Adjust settings and watch the chart update — the goal is for the colored line to follow the gray line smoothly.
+
+<AccordionGroup>
+  <Accordion title="Sea level pressure">
+    Barometric pressure varies with altitude, making it difficult to compare readings across locations. Enable **Sea level pressure** to adjust readings to what they would be at sea level. This improves weather prediction accuracy.
+  </Accordion>
+
+  <Accordion title="Smoothing">
+    Increase smoothing to reduce noise in pressure readings. A value of around 15% is recommended.
+
+    <Warning>
+      Setting smoothing too high causes Trail Sense to ignore real pressure changes.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Factor in temperature">
+    Enable this for a more accurate pressure reading by incorporating temperature. This makes the reading slightly more susceptible to noise from your phone's thermometer.
+  </Accordion>
+
+  <Accordion title="Barometer offset (calibration)">
+    To calibrate the barometer, tap **Barometer offset** and enter the current pressure from a reliable source (must match your sea-level pressure setting — most weather websites report sea-level pressure). Trail Sense adjusts its reading to match.
+
+    Tap **Reset calibration** to remove any previously set offset.
+
+    <Note>
+      If you are using sea-level pressure, calibration accuracy varies with GPS accuracy.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+### Sensors > Thermometer
+
+Thermometer settings are in **Settings > Sensors > Thermometer**.
+
+<AccordionGroup>
+  <Accordion title="Source">
+    | Source | Description |
+    |--------|-------------|
+    | **Historic** | Estimates temperature from 30 years of historical data. Usually accurate, but less reliable during extreme weather. Recommended for most phones. |
+    | **Sensor** | Reads from the phone's built-in thermometer. Often inaccurate due to CPU and battery heat. Can be calibrated. Powering off the phone beforehand gives a more accurate reading. |
+
+    If you switch to **Historic** source, you can choose to update all previously recorded temperatures to use the historical estimates.
+  </Accordion>
+
+  <Accordion title="Smoothing">
+    Increase smoothing to reduce noise in temperature readings. Normally not needed when using the historic source.
+
+    If the Weather Monitor is enabled, a chart of temperature history is shown. The colored line is the calibrated temperature; the gray line is the raw temperature.
+  </Accordion>
+
+  <Accordion title="Calibrating the thermometer sensor">
+    <Steps>
+      <Step title="Reset calibration">
+        Reset the thermometer calibration in Trail Sense.
+      </Step>
+      <Step title="Record the cold reading">
+        Put your phone in a cold place for 10 minutes. Note the temperature shown in Trail Sense and the actual temperature of the cold environment using a physical thermometer.
+      </Step>
+      <Step title="Record the warm reading">
+        Put your phone in a warm place for 10 minutes. Note the temperature shown in Trail Sense and the actual temperature using a physical thermometer.
+      </Step>
+      <Step title="Enter calibration values">
+        In **Settings > Sensors > Thermometer**, enter the minimum and maximum phone temperatures and the corresponding actual temperatures.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Check your phone's manual for its designed operating temperature range. Do not exceed those limits during calibration.
+    </Warning>
+  </Accordion>
+</AccordionGroup>
+
+### Sensors > Camera
+
+Camera settings are in **Settings > Sensors > Camera**.
+
+<AccordionGroup>
+  <Accordion title="Augmented reality projection">
+    The projection method determines how points are placed onto the camera view in augmented reality. If points are not aligning with the real world, try a different method.
+
+    | Method | Description |
+    |--------|-------------|
+    | **Estimated Intrinsics** | Default. Uses the camera's properties to estimate the projection. Works on most devices. |
+    | **Manual Intrinsics** | Uses intrinsics calculated by the manufacturer. May not work correctly on some devices. |
+    | **Perspective** | Factors in the distance of the point from the camera. Similar to intrinsics but may be less accurate in some cases. |
+    | **Linear** | The simplest and fastest method. Does not factor in distances. |
+  </Accordion>
+</AccordionGroup>
+
+### Sensors > Cell signal
+
+Cell signal settings are in **Settings > Sensors > Cell signal**.
+
+<AccordionGroup>
+  <Accordion title="Refresh signal cache">
+    Your phone's reported cell signal strength may be outdated. Tap **Refresh signal cache** to force a refresh. This is used by the Paths tool (Backtrack) when **Settings > Paths > Record cell signal** is enabled.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Privacy
+
+Privacy settings are in **Settings > Privacy**.
+
+- **Location** — Takes you to the GPS settings where you can set a mocked location.
+- **Prevent screenshots** — Prevents screenshots while the app is open.
+
+<Note>
+  Trail Sense does not use the internet. All data is stored locally on your device.
+</Note>
+
+---
+
+## Errors
+
+Some tools (Navigation, Astronomy) display error banners at the top of the screen. Disable individual banners in **Settings > Errors**.
+
+| Banner | Meaning |
+|--------|---------|
+| **Compass unavailable** | No compass sensor on this device |
+| **GPS unavailable** | No GPS on this device |
+| **Location not set** | Location is mocked but has not been set (defaults to 0, 0) |
+| **Compass accuracy** | Compass accuracy is currently low |
+| **GPS timeouts** | GPS timed out and could not determine location |
+
+---
+
+## Theme
+
+Theme settings are in **Settings > Theme**.
+
+<AccordionGroup>
+  <Accordion title="Theme options">
+    | Theme | Description |
+    |-------|-------------|
+    | **Light** | White background |
+    | **Dark** | Dark background |
+    | **Black** | Black background |
+    | **System** | Follows system dark/light mode |
+    | **System (black)** | Follows system settings with a black background in dark mode |
+    | **Sunrise/sunset** | Switches between light and dark based on the time of day |
+    | **Night** | Black background with a red filter to help maintain night vision |
+  </Accordion>
+
+  <Accordion title="Other appearance settings">
+    | Setting | Description |
+    |---------|-------------|
+    | **Dynamic colors** | Use your device's dynamic colors. When disabled or unavailable, Trail Sense uses shades of orange. |
+    | **Compass dynamic colors** | Use dynamic colors for cardinal directions and map markers. |
+    | **Default widget theme** | Default theme for homescreen widgets. Can be overridden per widget. |
+    | **Compact mode** | Use a thinner bottom bar without labels. |
+    | **Fullscreen in night mode** | Use fullscreen when the night theme is active. Swipe from the top to show the system UI. |
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Experimental
+
+Experimental features can be enabled in **Settings > Experimental**. These features are not ready for general use and may not work as expected.
+
+<AccordionGroup>
+  <Accordion title="Notification grouping">
+    Android 16 introduces forced notification grouping. This can put all Trail Sense notifications into a single group that is hard to read at a glance.
+
+    | Option | Description |
+    |--------|-------------|
+    | **System** | Let Android control grouping |
+    | **Ungroup all** | Workaround to ungroup all Trail Sense notifications |
+    | **Ungroup alerts** | Workaround to ungroup alert notifications only (storms, sunset, etc.) |
+
+    <Note>
+      This is a workaround for Android 16 forced behavior and may not work consistently.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Backup / restore
+
+Back up your data and settings in **Settings > Backup / Restore**, for example when switching to a new device or reinstalling the app.
+
+| Option | Description |
+|--------|-------------|
+| **Backup** | Creates a zip file containing your data and settings. The file is unencrypted and contains location data — only share it with people you trust. |
+| **Restore** | Permanently overwrites current data and settings with the backup. You can restore from an older version of the app, but not from a newer version. |
+| **Automatic backup** | Creates a daily backup in a folder you choose. Keeps only the last 2 backups. |
+
+---
+
+## Tools
+
+Per-tool settings are available in **Settings > Tools**, or by long-pressing any tool in the tool list and selecting **Settings**. See each tool's guide for details on its specific settings.
+
+---
+
+## About
+
+**Settings > About** provides version information, links to the privacy policy, developer contact (email), GitHub source code repository, and a list of open-source licenses used in Trail Sense.

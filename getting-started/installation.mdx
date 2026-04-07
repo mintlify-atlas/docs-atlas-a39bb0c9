@@ -1,0 +1,179 @@
+---
+title: "Installation"
+description: "Download Trail Sense on Android via F-Droid, Google Play, or Obtainium — no internet connection required to use it."
+---
+
+Trail Sense requires **Android 6.0 (API level 23) or higher**. No account, registration, or internet connection is needed after installation.
+
+<Note>
+  Trail Sense is a tool — always carry backup equipment such as a physical compass and paper map. Never rely solely on your phone in the wilderness.
+</Note>
+
+## Download options
+
+<CardGroup cols={3}>
+  <Card
+    title="F-Droid"
+    icon="shield-halved"
+    href="https://f-droid.org/en/packages/com.kylecorry.trail_sense"
+  >
+    Fully open-source build. No Google services required.
+  </Card>
+  <Card
+    title="Google Play"
+    icon="android"
+    href="https://play.google.com/store/apps/details?id=com.kylecorry.trail_sense"
+  >
+    Standard Android distribution. Easiest for most users.
+  </Card>
+  <Card
+    title="Obtainium"
+    icon="github"
+    href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.kylecorry.trail_sense%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fkylecorry31%2FTrail-Sense%22%2C%22author%22%3A%22kylecorry31%22%2C%22name%22%3A%22Trail%20Sense%22%7D"
+  >
+    Install directly from GitHub releases. Best for power users who want the latest builds.
+  </Card>
+</CardGroup>
+
+## Installation steps
+
+<Tabs>
+  <Tab title="F-Droid">
+    F-Droid is a free and open-source app repository for Android. It builds Trail Sense directly from source, with no proprietary components or Google services.
+
+    **Best for:** users who prefer open-source software, those without Google accounts, or users on custom Android ROMs.
+
+    <Steps>
+      <Step title="Install F-Droid">
+        Download and install the F-Droid app from [f-droid.org](https://f-droid.org). You may need to enable installation from unknown sources in your Android settings.
+      </Step>
+      <Step title="Open F-Droid and search for Trail Sense">
+        Launch F-Droid, tap the search icon, and search for **Trail Sense**.
+      </Step>
+      <Step title="Install Trail Sense">
+        Tap the Trail Sense listing, then tap **Install**. F-Droid will download and install the app.
+      </Step>
+      <Step title="Grant permissions">
+        Open Trail Sense and grant the permissions it requests during onboarding. See [Permissions](#permissions) below for details on what each permission does.
+      </Step>
+    </Steps>
+
+    <Note>
+      F-Droid builds may lag a few days behind Google Play releases due to the repository's build verification process.
+    </Note>
+  </Tab>
+
+  <Tab title="Google Play">
+    Google Play is the standard app store for Android devices with Google services.
+
+    **Best for:** most Android users who want the simplest installation experience.
+
+    <Steps>
+      <Step title="Open Google Play">
+        Open the **Google Play Store** app on your Android device.
+      </Step>
+      <Step title="Search for Trail Sense">
+        Search for **Trail Sense** by kylecorry31, or use the direct link from the button above.
+      </Step>
+      <Step title="Install Trail Sense">
+        Tap **Install** on the Trail Sense listing.
+      </Step>
+      <Step title="Grant permissions">
+        Open Trail Sense and grant the permissions it requests during onboarding. See [Permissions](#permissions) below for details.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Obtainium">
+    Obtainium is an app that installs and updates Android apps directly from their source repositories (such as GitHub). This gives you access to the latest releases as soon as they are published.
+
+    **Best for:** power users who want updates directly from GitHub and do not want to rely on app stores.
+
+    <Steps>
+      <Step title="Install Obtainium">
+        Download Obtainium from [obtainium.imranr.dev](https://obtainium.imranr.dev) or its [GitHub releases](https://github.com/ImranR98/Obtainium/releases). Enable installation from unknown sources if prompted.
+      </Step>
+      <Step title="Add Trail Sense">
+        Use the link from the button above to open the Trail Sense app entry directly in Obtainium, or manually add `https://github.com/kylecorry31/Trail-Sense` as a new app source.
+      </Step>
+      <Step title="Install Trail Sense">
+        Tap **Install** in Obtainium to download and install the latest release APK from GitHub.
+      </Step>
+      <Step title="Grant permissions">
+        Open Trail Sense and grant the permissions it requests during onboarding. See [Permissions](#permissions) below for details.
+      </Step>
+    </Steps>
+
+    <Tip>
+      Obtainium can automatically check for and install updates. Enable auto-update in Obtainium settings to keep Trail Sense current without visiting an app store.
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Requirements
+
+| Requirement | Details |
+|---|---|
+| Android version | 6.0 (Marshmallow) or higher (API level 23+) |
+| Internet access | Not required — Trail Sense works entirely offline |
+| Google account | Not required when installing via F-Droid or Obtainium |
+
+<Note>
+  Some features require specific hardware. The compass is only available on devices with a compass sensor, and weather forecasting requires a barometer sensor. All other features work on any supported Android device.
+</Note>
+
+## Permissions
+
+Trail Sense requests the following permissions. Sensitive permissions are requested at runtime — you can deny any of them, though some features will not work.
+
+### Sensitive permissions (requested at runtime)
+
+<AccordionGroup>
+  <Accordion title="Notifications (POST_NOTIFICATIONS)">
+    **What it's for:** Allows Trail Sense to display notifications for backtrack, weather alerts, sunset/sunrise alerts, astronomy events, and the water boil timer.
+
+    **When denied:** Alerts will not be displayed and some background services may not function properly depending on your device manufacturer.
+  </Accordion>
+
+  <Accordion title="Location (ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION)">
+    **What it's for:** Allows Trail Sense to retrieve your location for navigation, weather (sea level pressure calibration), and astronomy.
+
+    **When denied:** You can manually set a mock location under **Settings > Sensors > GPS**. On Android 14 and higher, backtrack and weather monitoring will be unavailable due to Android OS constraints.
+  </Accordion>
+
+  <Accordion title="Background location (ACCESS_BACKGROUND_LOCATION)">
+    **What it's for:** Allows Trail Sense to retrieve your location for sunset alerts while the app is in the background. On some devices, this also improves the reliability of backtrack and weather monitoring.
+
+    **When denied:** If you travel while Trail Sense is closed and have sunset/sunrise alerts enabled, the times displayed may be inaccurate.
+  </Accordion>
+
+  <Accordion title="Physical activity (ACTIVITY_RECOGNITION)">
+    **What it's for:** Allows Trail Sense to use your phone's pedometer (step counter) for distance calculation.
+
+    **When denied:** The pedometer will not work.
+  </Accordion>
+
+  <Accordion title="Camera (CAMERA)">
+    **What it's for:** Allows Trail Sense to use your camera for the sighting compass, clinometer, Cloud Scanner, QR Code Scanner, and Photo Maps.
+
+    **When denied:** You will not be able to use the sighting compass, camera clinometer, or QR Code Scanner. For the Cloud Scanner and Photo Maps, you can still pick an existing photo from your gallery.
+  </Accordion>
+
+  <Accordion title="Alarms & reminders (SCHEDULE_EXACT_ALARM)">
+    **What it's for:** Allows Trail Sense to schedule a notification at an exact time. Used by the Clock tool (when updating system time) and sunset/sunrise alerts.
+
+    **When denied:** The clock and sunset alerts may be inaccurate by several minutes.
+  </Accordion>
+</AccordionGroup>
+
+### Non-sensitive permissions (always granted)
+
+These permissions are granted automatically and do not require user action.
+
+| Permission | Purpose |
+|---|---|
+| `RECEIVE_BOOT_COMPLETED` | Restarts background services (backtrack, weather monitor) after a device reboot |
+| `FOREGROUND_SERVICE` | Allows Trail Sense to run foreground services such as backtrack and weather monitoring |
+| `FLASHLIGHT` | Controls the phone's flashlight for the torch tool |
+| `VIBRATE` | Provides haptic feedback on dials and the metal detector tool |
+| `WAKE_LOCK` | Keeps background services reliable, especially when running at intervals under 15 minutes |

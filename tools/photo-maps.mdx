@@ -1,0 +1,256 @@
+---
+title: "Photo Maps"
+description: "Convert a photo of any paper map into a calibrated, navigable map on your phone — fully offline."
+---
+
+The Photo Maps tool converts photos of paper maps, image files, or PDFs into calibrated maps you can navigate with. It complements physical maps and other map apps rather than replacing them.
+
+<Warning>
+  Always carry a physical map as a backup and validate Trail Sense's accuracy before relying on it in the field.
+</Warning>
+
+## Creating a map
+
+<Steps>
+  <Step title="Open the creation menu">
+    Tap the **+** button in the bottom-right corner and select your import method.
+  </Step>
+  <Step title="Choose an import method">
+    <Tabs>
+      <Tab title="Camera">
+        Capture a photo of your map, ensuring the entire map is within the frame.
+      </Tab>
+      <Tab title="File">
+        Choose a JPG, PNG, or PDF file from your device. If the PDF contains geospatial data, it will be used for automatic calibration.
+      </Tab>
+      <Tab title="Blank">
+        Generate a blank map based on a specified location and size. The size is the distance from the center to the corner. No calibration is required. By default, it centers on your current location.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Name the map">
+    Enter a name and tap **OK**.
+  </Step>
+  <Step title="Crop the photo">
+    Drag the crop box corners to the edges of the map. Tap **Preview** to visualize the crop. Changes to the crop cannot be made after tapping **Next**.
+  </Step>
+  <Step title="Calibrate with two known locations">
+    For each calibration point:
+    - Enter the real-world location (e.g., a trail sign, trailhead, or point of interest).
+    - Tap the map photo to mark where that location is.
+    - Use **Previous** / **Next** to switch between calibration points.
+
+    Once you have two points, tap **Preview** to see the calibrated map with nearby paths and beacons. Tap **Next** then **Done** to save at any time.
+  </Step>
+  <Step title="Save">
+    Tap **Done** to save the calibration.
+  </Step>
+</Steps>
+
+<Note>
+  Calibration automatically aligns the map with North facing up. The calculated rotation amount is displayed under the map name at the top.
+</Note>
+
+## Calibration tips
+
+<AccordionGroup>
+  <Accordion title="Calibrating while hiking">
+    - **Point 1**: The trail sign where you photographed the map, or the trailhead.
+    - **Point 2**: The first trail fork you encounter, or a point of interest such as a lake, peak, or landmark.
+  </Accordion>
+  <Accordion title="Calibrating from the map grid">
+    If your map has UTM gridlines:
+
+    1. Find the UTM zone number (one or two digits followed by a letter, e.g., "16T"). If not shown, estimate it using Trail Sense's Convert tool.
+    2. Locate the Easting and Northing values on the map borders (3–7 digits). If only 3 digits, add three zeros (e.g., 123 becomes 123000). Easting is on the top or bottom; Northing is on the left or right.
+    3. Identify the grid lines around your location — these represent the first digits of your coordinates.
+    4. For more precision, divide the grid into 10 equal sections and determine which subdivision your location falls in. Use a ruler (Trail Sense has one built in) to estimate.
+    5. In Trail Sense, enter the UTM location (e.g., "16T 123200E 234100N") and tap the corresponding point on the photo map.
+    6. Repeat for a second point, ideally far from the first.
+
+    <Tip>
+      The intersections of gridlines are the easiest calibration points.
+    </Tip>
+  </Accordion>
+  <Accordion title="Calibrating from an online source">
+    If you have internet access, look up the coordinates of a map feature (e.g., a mountain summit or trailhead). Then tap the same location on the map in Trail Sense and enter those coordinates.
+  </Accordion>
+  <Accordion title="Finding a geospatial PDF">
+    Good sources for geospatial PDFs include [CalTopo](https://caltopo.com) and [QGIS](https://qgis.org) (advanced, requires installation on a computer). PDFs with embedded geospatial data calibrate automatically on import.
+  </Accordion>
+</AccordionGroup>
+
+## Using a map
+
+Once created, a map displays your location, elevation, paths, and beacons.
+
+- **Pan**: Drag to move around the map.
+- **Zoom**: Pinch to zoom, or use the zoom buttons in the bottom-right.
+- **Recenter**: Tap the recenter button in the top-right. The map scale is shown in the bottom-right.
+- **Lock to location**: Tap the GPS button in the bottom-right. Tap again to lock both location and orientation. A third tap unlocks.
+- **North indicator**: The compass icon in the top-right always points North.
+
+By default, the map is aligned with North roughly facing up (square with the screen). Disable **Settings > Photo Maps > Keep map facing up** to keep North facing up as a rotation instead.
+
+<Note>
+  There is currently a bug where panning and zooming are slightly off when **Keep map facing up** is disabled.
+</Note>
+
+### Beacons and navigation
+
+Beacons you have created appear on the map. When navigating to a beacon, the distance, direction, and ETA are shown at the bottom, and a line is drawn from your location to the beacon.
+
+- **Start navigation**: Tap a beacon on the map, or long-press a point and select **Navigate**.
+- **Create a beacon**: Long-press a point and select **Beacon**. The Create Beacon screen opens with the location pre-filled.
+- **Cancel navigation**: Tap the **X** button.
+
+See the [Beacons](/tools/beacons) guide for more details.
+
+### Paths
+
+Paths you have created are visible on the map. To create a path from the map, follow the measuring instructions below.
+
+See the [Paths](/tools/paths) guide for more details.
+
+## Layers
+
+Layers display additional information on the map. See the [Map Layers](/tools/map-layers) guide for details.
+
+<Note>
+  The Photo Maps layer cannot be disabled when using the Photo Maps tool.
+</Note>
+
+## Measuring distance
+
+<Steps>
+  <Step title="Open the measure tool">
+    Tap the menu button in the top-right and select **Measure** or **Create path**.
+  </Step>
+  <Step title="Place markers">
+    Tap the map to place markers. The total distance is shown at the bottom.
+  </Step>
+  <Step title="Undo or cancel">
+    Tap the undo button in the bottom-left to remove the last marker. Tap **X** in the bottom-right to cancel.
+  </Step>
+  <Step title="Save as a path (optional)">
+    Tap **Create path** at the bottom to save the drawn path.
+  </Step>
+</Steps>
+
+For a quick measurement from your location to a point, long-press that point and select **Distance**.
+
+## Measuring elevation
+
+Long-press any location on the map to view its elevation from the digital elevation model (DEM).
+
+## Recalibrating a map
+
+Open the map, tap the menu button in the top-right, and select **Calibrate**. Follow the calibration steps above.
+
+## Changing map projection
+
+If calibration points are not aligning correctly (try recalibrating with different points first), change the map projection:
+
+1. Open the map and tap the menu button in the top-right.
+2. Select **Change projection**.
+
+<Warning>
+  Changing the projection while calibrating clears any unsaved changes.
+</Warning>
+
+## Renaming a map
+
+Tap the menu button on the map row and select **Rename**, or open the map, tap the menu in the top-right, and choose **Rename**.
+
+## Map visibility
+
+Tap the eye icon on the right side of the map row to control whether a map appears on the Navigation tool.
+
+To show or hide all maps in a group at once, tap the menu button on the group row and select **Show all** or **Hide all**.
+
+## Deleting a map
+
+Tap the menu button on the map row and select **Delete**, or open the map, tap the menu in the top-right, and choose **Delete**.
+
+## Exporting a map
+
+Tap the menu button on the map row and select **Export**, or open the map, tap the menu in the top-right, and choose **Export**. The map is exported as a PDF. If calibrated, it is saved as a geospatial PDF.
+
+## Printing a map
+
+Tap the menu button on the map row and select **Print**, or open the map, tap the menu in the top-right, and choose **Print**. This opens the system print dialog.
+
+## Trace mode
+
+Trace mode lets you physically trace the map onto paper.
+
+<Steps>
+  <Step title="Enter trace mode">
+    Open the map, tap the menu button in the top-right, and select **Trace**.
+  </Step>
+  <Step title="Set up for tracing">
+    Move to a shady area or block the sun with a cloth. Place paper over your screen so you can see the map through it.
+  </Step>
+  <Step title="Trace the map">
+    Use a pen or pencil to trace. Avoid markers or pens that can bleed through the paper. Do not slide the paper.
+  </Step>
+  <Step title="Exit trace mode">
+    Tap the lock icon in the bottom-right when finished.
+  </Step>
+</Steps>
+
+<Note>
+  Bottom navigation is disabled while trace mode is active.
+</Note>
+
+## Changing map resolution
+
+Tap the menu button on the map row and select **Change resolution**. Choose from:
+
+| Resolution | Quality | File size |
+|------------|---------|-----------|
+| Low | Lowest | Smallest |
+| Medium | Moderate | Moderate |
+| High | Highest | Largest |
+
+<Warning>
+  Changing the resolution is permanent and cannot be undone.
+</Warning>
+
+By default, Trail Sense automatically reduces resolution on import. To change this, disable **Settings > Photo Maps > Reduce photo resolution** or **Settings > Photo Maps > Reduce PDF resolution**.
+
+## Organizing maps
+
+You can organize maps into groups:
+
+- **Create a group**: Tap the **+** button in the bottom-right and select **Group**. Give it a name and tap **OK**.
+- **Add to a group**: Open the group and create the map there.
+- **Move a map**: Tap the menu button on the map row, select **Move to**, and choose the target group.
+- **Rename a group**: Tap the menu button on the group row and select **Rename**.
+- **Delete a group**: Tap the menu button on the group row and select **Delete**. This also deletes all maps within the group.
+
+## Searching for maps
+
+Use the search bar at the top of the map list to search across the current group and all subgroups. Sort maps by distance, time, or name using **Sort** in the top-right menu.
+
+The map preview thumbnail is shown on the left of each row. Disable it in **Settings > Photo Maps > Show map previews**.
+
+## Quick action
+
+Enable the **Open Photo Map** quick action in the tab settings. Tap the quick action button to open the active map locked to your location. If no map is active, the map list is shown. Long-press the quick action to open the Photo Maps tool.
+
+## Settings
+
+<AccordionGroup>
+  <Accordion title="Photo Maps settings">
+    - **Keep map facing up** (**Settings > Photo Maps > Keep map facing up**): When disabled, the map rotates to keep North facing up.
+    - **High detail mode** (**Settings > Photo Maps > High detail mode**): Loads more tiles for higher quality. Disable to reduce memory usage.
+    - **Reduce photo resolution** (**Settings > Photo Maps > Reduce photo resolution**): Automatically reduces photo resolution on import.
+    - **Reduce PDF resolution** (**Settings > Photo Maps > Reduce PDF resolution**): Automatically reduces PDF resolution on import.
+    - **Show map previews** (**Settings > Photo Maps > Show map previews**): Shows a thumbnail preview in the map list.
+  </Accordion>
+</AccordionGroup>
+
+## Video guide
+
+A user-created video guide is available: [Turn Photos into Navigational Maps with Trail Sense!](https://www.youtube.com/watch?v=RT4PmBODdzw) by DeathfireD on YouTube.

@@ -1,122 +1,94 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Trail Sense",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#625e4d",
+    "light": "#b2b0a2"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/379d2d4b-a3be-4366-8017-90dc58fa2393.webp",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/kylecorry31/Trail-Sense"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/kylecorry31/Trail-Sense"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "User Guide",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "getting-started/installation",
+              "getting-started/privacy"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Navigation & Maps",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "tools/navigation",
+              "tools/beacons",
+              "tools/paths",
+              "tools/map",
+              "tools/photo-maps",
+              "tools/map-layers"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Weather & Astronomy",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "tools/weather",
+              "tools/astronomy",
+              "tools/clouds",
+              "tools/climate"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Survival & Safety",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "tools/survival-guide",
+              "tools/field-guide",
+              "tools/packing-lists",
+              "tools/flashlight-and-signals"
+            ]
+          },
+          {
+            "group": "Sensors & Utilities",
+            "pages": [
+              "tools/sensors",
+              "tools/utilities",
+              "tools/settings"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Developer Guide",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Plugins",
             "pages": [
-              "api-reference/introduction"
+              "plugins/overview",
+              "plugins/map-layers"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Contributing",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "contributing/guidelines",
+              "contributing/building"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

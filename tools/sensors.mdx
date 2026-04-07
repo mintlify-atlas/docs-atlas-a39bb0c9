@@ -1,0 +1,275 @@
+---
+title: "Sensors"
+description: "View live readings from all available phone sensors and use sensor-powered tools like the clinometer, bubble level, pedometer, metal detector, and light meter."
+---
+
+The Sensors tool displays live readings from every sensor on your device that Trail Sense uses. If a sensor's accuracy is available, it appears on the left side of the list entry; the current reading appears to the right.
+
+## Sensor list
+
+The main screen shows all sensors Trail Sense actively uses on your device. Not all sensors are present on every Android phone — Trail Sense adapts to what your hardware supports.
+
+To see every sensor available on your device (including those Trail Sense does not use), tap the button in the top-right corner of the Sensors screen.
+
+<Info>
+  Sensor availability varies by device. If a tool does not work as expected, check the Sensors list or run the [Diagnostics tool](/tools/utilities#diagnostics) to identify missing hardware.
+</Info>
+
+## Recalibrate altimeter (quick action)
+
+You can enable the **Recalibrate Altimeter** quick action in the settings for any tab.
+
+Tapping the quick action behaves differently depending on your current altimeter mode:
+
+- **Barometer or Manual** — A dialog appears where you can enter your current elevation. The altimeter calibration updates on confirmation.
+- **GPS + Barometer or DEM + Barometer** — Trail Sense immediately reads your GPS and barometer to recalibrate the baseline. A loading indicator appears while recalibration runs.
+- **GPS or DEM** — Opens the altimeter calibration settings.
+
+Long-pressing the quick action always opens the altimeter calibration settings.
+
+---
+
+## Clinometer
+
+The Clinometer measures angles and inclination using your phone's accelerometer. Use it to measure slope steepness, estimate object heights, or gauge distance to a known-height object.
+
+### Measure a slope
+
+Point the camera viewfinder at the top of the slope and align it with the center line. Tap the screen to lock the reading; tap again to unlock. The slope percentage (grade) displays below the angle.
+
+Alternatively, tap the screen icon in the top-left to switch to **side-of-phone** mode. Hold your phone vertically and sight down the edge (where the volume and power buttons are) toward the target. The angle updates at the top of the screen.
+
+<Tip>
+  Enable **Settings > Clinometer > Lock with volume buttons** if you prefer to lock the angle with the volume buttons instead of a screen tap.
+</Tip>
+
+### Avalanche risk
+
+When you measure a slope, avalanche risk is displayed at the bottom of the screen. The dial also uses color bands: red for high risk (30°–45°), yellow for moderate risk, and green for low risk.
+
+<Warning>
+  Trail Sense uses a general rule of thumb for avalanche risk based on phone sensors. If you think a slope is unsafe, find an alternate route or take appropriate precautions. Do not rely solely on this tool.
+</Warning>
+
+### Estimate the height of an object
+
+<Steps>
+  <Step title="Open the measurement menu">
+    Tap the ruler icon in the top-right corner and select **Height**.
+  </Step>
+  <Step title="Enter the distance">
+    Enter the known distance to the object.
+  </Step>
+  <Step title="Sight the base">
+    Align the clinometer to the base of the object and tap and hold the screen.
+  </Step>
+  <Step title="Sight the top">
+    While still holding, realign the clinometer to the top of the object.
+  </Step>
+  <Step title="Release to lock">
+    Release your finger. The estimated height displays on screen.
+  </Step>
+</Steps>
+
+<Tip>
+  If you regularly measure objects at the same distance, set a default in **Settings > Clinometer > Baseline distance**.
+</Tip>
+
+### Estimate the distance to an object (known height)
+
+<Steps>
+  <Step title="Open the measurement menu">
+    Tap the ruler icon and select **Distance**.
+  </Step>
+  <Step title="Enter the height">
+    Enter the known height of the object.
+  </Step>
+  <Step title="Sight the base, then the top">
+    Align to the base, tap and hold, then realign to the top.
+  </Step>
+  <Step title="Release to lock">
+    Release your finger. The estimated distance displays on screen.
+  </Step>
+</Steps>
+
+### Estimate the distance to an object (unknown height)
+
+Use your own height as a reference when the object's height is unknown.
+
+<Steps>
+  <Step title="Open the measurement menu">
+    Tap the ruler icon and select **Distance**. Enter your height.
+  </Step>
+  <Step title="Mark your height on the object">
+    Stand next to the object and note where the top of your head falls on it.
+  </Step>
+  <Step title="Walk to measurement position">
+    Move to the location from which you want to measure.
+  </Step>
+  <Step title="Sight the base, then your head mark">
+    Align to the base of the object, tap and hold, then realign to the mark you noted.
+  </Step>
+  <Step title="Release to lock">
+    Release your finger. The estimated distance displays on screen.
+  </Step>
+</Steps>
+
+---
+
+## Bubble level
+
+The Bubble Level uses your phone's accelerometer to show whether a surface is flat. It is useful for leveling a tent, a cooking stove, or any other gear.
+
+### Determine if a surface is flat
+
+<Steps>
+  <Step title="Place your phone on the surface">
+    Lay the device flat, screen facing up.
+  </Step>
+  <Step title="Wait for the reading to settle">
+    The bubble moves to show the tilt of the surface.
+  </Step>
+  <Step title="Read the result">
+    When the bubble is centered, the surface is flat and the background color changes. If the bubble is to the left, the surface tilts left. If the bubble is at the top, the surface tilts toward the top of the phone.
+  </Step>
+</Steps>
+
+The exact angle in degrees is shown at the top for both the X (left/right) and Y (top/bottom) axes. You can adjust the flatness threshold in **Settings > Bubble Level > Level threshold**.
+
+<Tip>
+  Hold the phone on its side to use the Y axis as an angle measurement for surfaces like ramps or supports.
+</Tip>
+
+---
+
+## Metal detector
+
+The Metal Detector uses the phone's magnetometer to detect nearby magnetic metals such as iron. It is useful for finding dropped knives, tent stakes, or keys.
+
+<Note>
+  The metal detector only finds magnetic metals (e.g., iron, steel). It cannot detect non-magnetic metals such as coins, aluminum, or most jewelry.
+</Note>
+
+### Calibration
+
+<Steps>
+  <Step title="Position your phone">
+    Hold your phone 2–3 inches (5–8 cm) above the ground with the screen facing up.
+  </Step>
+  <Step title="Calibrate">
+    Tap **Calibrate**. The tool also calibrates automatically when started.
+  </Step>
+  <Step title="Recalibrate as needed">
+    Recalibrate occasionally to maintain accuracy, especially when moving to a new area.
+  </Step>
+</Steps>
+
+### Detecting metal
+
+After calibrating, hold the phone 2–3 inches (5–8 cm) above the area you want to scan, screen facing up. Move the phone slowly, keeping the distance and orientation consistent. When metal is detected, the phone vibrates and the screen indicates a detection.
+
+### Understanding readings
+
+The graph shows magnetic field strength over time. Metal causes spikes up or down. Readings at the top of the screen show field strength in microteslas (µT).
+
+The badge shows compass (magnetometer) accuracy. Tap it for calibration and accuracy tips.
+
+### Sensitivity
+
+Use the on-screen slider to adjust the detection threshold. Lower values increase sensitivity (more detections, including false positives). Higher values decrease sensitivity.
+
+Enable **High sensitivity mode** to remove noise filtering for maximum sensitivity. The graph becomes noisier and false positives occur more frequently.
+
+### Audio feedback
+
+Tap the speaker icon in the top-right to enable audio feedback. A tone plays when metal is detected, and the volume increases with field strength.
+
+---
+
+## Light meter
+
+The Light Meter uses your phone's light sensor to measure a flashlight's beam distance — how far it can project usable light.
+
+### Testing flashlight beam distance
+
+<Steps>
+  <Step title="Go into a dark room">
+    The test requires near-darkness for an accurate reading.
+  </Step>
+  <Step title="Place your phone on the floor">
+    Screen facing up.
+  </Step>
+  <Step title="Set the test distance">
+    Enter the distance at which you will hold the flashlight from the phone (for example, 3 feet / 1 meter).
+  </Step>
+  <Step title="Turn on the flashlight">
+    Hold the flashlight at the set distance and point it at the phone screen.
+  </Step>
+  <Step title="Move the flashlight slowly">
+    Keep the distance and orientation consistent while moving it around.
+  </Step>
+  <Step title="Read the result">
+    Once the reading stops changing, the beam distance is determined. Tap **Reset** to test another flashlight.
+  </Step>
+</Steps>
+
+### Choosing a beam distance
+
+- **Camping** — A shorter beam lets you see your immediate surroundings.
+- **Hiking** — A longer beam lets you see farther ahead; start with around 300 feet (100 meters).
+
+---
+
+## Pedometer
+
+The Pedometer counts steps and estimates distance traveled and speed. It requires the **Physical Activity** permission to access your phone's step counter hardware.
+
+### Tracking distance and speed
+
+Tap the start button in the bottom-right corner to begin tracking. You can put your phone away while you walk. The screen displays:
+
+- **Distance traveled** — Calculated from your steps and configured stride length.
+- **Steps taken** — Running total since the last reset.
+- **Average speed** — Calculated since the last reset, not factoring in breaks.
+- **Current speed** — Calculated over the last 10 seconds.
+- **Elapsed time** — Time since the last reset.
+
+Tap the stop button to pause tracking without resetting. Tap the reset button to start a new measurement.
+
+### Distance alert
+
+With the pedometer running, tap the alert icon in the top-right and enter a distance. You will receive a notification when you reach that total distance.
+
+<Note>
+  The distance alert uses the total distance since the last reset. If you have already traveled 4 km and want an alert after another 1 km, set the alert to 5 km or reset the pedometer first.
+</Note>
+
+Enable **Settings > Pedometer > Use alarm for distance alert** to use the alarm audio channel, which plays even when media and notifications are muted.
+
+### Calibration
+
+Calibrate the pedometer to your stride length for accurate distance estimates.
+
+<Steps>
+  <Step title="Open pedometer settings">
+    Go to **Settings > Pedometer** and tap **Estimate stride length**.
+  </Step>
+  <Step title="Prepare for the walk">
+    Go outside, find a straight path of at least 50 steps, and wear your hiking gear.
+  </Step>
+  <Step title="Start the estimation">
+    Press **Start** and stand still until Trail Sense tells you to begin walking.
+  </Step>
+  <Step title="Walk in a straight line">
+    Walk normally. You can put your phone in your pocket.
+  </Step>
+  <Step title="Stop and save">
+    Press **Stop** when done (standing still briefly gives the best results), then save the estimated stride length.
+  </Step>
+</Steps>
+
+### Quick action and widgets
+
+Enable the **Pedometer** quick action on any tab to toggle the pedometer on or off with a single tap.
+
+The **Pedometer** homescreen widget displays distance and step count when the pedometer is active.

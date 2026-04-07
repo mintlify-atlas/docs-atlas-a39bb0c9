@@ -1,0 +1,189 @@
+---
+title: "Map Layers"
+description: "Configure what information is displayed on your maps with layers for terrain, weather, paths, beacons, and more."
+---
+
+Layers control what information is displayed on the map in the [Navigation](/tools/navigation), [Photo Maps](/tools/photo-maps), and [Map](/tools/map) tools. Each tool has its own layer settings, accessible from its respective settings panel or by long-pressing the map (Navigation tool).
+
+## How layers work
+
+- **Order**: Layers higher in the settings list are drawn on top. Use the arrows on the left side to reorder them.
+- **Visibility**: Toggle a layer on or off. Hidden layers have a grayed-out header.
+- **Opacity**: Set how transparent a layer is. 0 is fully transparent; 100 is fully opaque.
+- **Copy settings**: Tap **Copy settings to other maps** to apply a layer's settings to other maps.
+- **Remove layer**: Remove a layer from the active list. Re-add it using the **Additional layers** button at the bottom of the layer list.
+
+<Note>
+  Some layers are time-dependent (noted below). In the Map tool, you can change the map time to view them at different times. In other tools, they always display the current time.
+</Note>
+
+## Terrain layers
+
+These layers visualize terrain using data from the digital elevation model (DEM). Configure the DEM source in **Settings > Altimeter**.
+
+<AccordionGroup>
+  <Accordion title="Base map">
+    Shows a world map with colors based on satellite imagery. Very low resolution — not suitable for navigation.
+  </Accordion>
+  <Accordion title="Elevation">
+    Colors the terrain by elevation from the DEM.
+
+    **Settings:**
+    - **Digital elevation model (DEM)**: Links to Settings > Altimeter.
+    - **Color**: The color scale applied based on elevation.
+    - **High resolution**: Increases resolution when zoomed out. May be slower.
+  </Accordion>
+  <Accordion title="Hillshade">
+    Draws shadows to help visualize terrain shape from the DEM.
+
+    **Settings:**
+    - **Digital elevation model (DEM)**: Links to Settings > Altimeter.
+    - **Draw accurate shadows**: Uses the actual position of the sun and moon (time-dependent). The 3D effect may be reduced.
+    - **Multi-direction shading**: Calculates shadows from multiple directions to enhance terrain detail.
+    - **High resolution**: Increases resolution when zoomed out. May be slower.
+  </Accordion>
+  <Accordion title="Slope">
+    Colors terrain by steepness using the DEM.
+
+    **Settings:**
+    - **Digital elevation model (DEM)**: Links to Settings > Altimeter.
+    - **Color**:
+      - *Green to red*: Green for flat, yellow for moderate, red for steep.
+      - *White to red*: White for flat, yellow for moderate, red for steep.
+      - *Grayscale*: Black for flat, white for steep.
+    - **Smooth**: Smooths the colors to show gradual slope changes more clearly.
+    - **Hide flat ground**: Hides areas with a slope below 10 degrees.
+    - **High resolution**: Increases resolution when zoomed out. May be slower.
+  </Accordion>
+  <Accordion title="Ruggedness">
+    Colors terrain by how much the elevation changes in the surrounding area (the ruggedness index). Low ruggedness is green, moderate is yellow/orange, and highly rugged terrain is red.
+
+    **Settings:**
+    - **Digital elevation model (DEM)**: Links to Settings > Altimeter.
+    - **High resolution**: Increases resolution when zoomed out. May be slower.
+  </Accordion>
+  <Accordion title="Aspect">
+    Colors terrain by the direction the slope faces, using the DEM.
+
+    | Color | Direction |
+    |-------|-----------|
+    | Green | North |
+    | Blue | East |
+    | Red | South |
+    | Orange | West |
+
+    **Settings:**
+    - **Digital elevation model (DEM)**: Links to Settings > Altimeter.
+    - **High resolution**: Increases resolution when zoomed out. May be slower.
+  </Accordion>
+  <Accordion title="Contours">
+    Shows contour lines generated from the DEM. Useful for reading terrain steepness and elevation.
+
+    **Settings:**
+    - **Digital elevation model (DEM)**: Links to Settings > Altimeter.
+    - **Show labels**: Shows elevation labels on contour lines.
+    - **Color**: The contour line color. Some options are color scales that change based on elevation.
+  </Accordion>
+</AccordionGroup>
+
+## Astronomy layers
+
+These layers are time-dependent and can be viewed at different times in the Map tool.
+
+<AccordionGroup>
+  <Accordion title="Solar Eclipse">
+    Shows solar eclipse visibility across the map.
+
+    | Color | Meaning |
+    |-------|---------|
+    | Black | Total eclipse |
+    | Gray | Partial eclipse |
+
+    **Settings:**
+    - **Smooth**: Smooths the shading for gradual changes. Makes it harder to see the total eclipse boundary.
+    - **Show path**: Shows the eclipse path instead of current visibility.
+  </Accordion>
+  <Accordion title="Lunar Eclipse">
+    Shows lunar eclipse visibility across the map.
+
+    | Color | Meaning |
+    |-------|---------|
+    | Orange | Eclipse is visible |
+
+    **Settings:**
+    - **Show path**: Shows the eclipse path instead of current visibility.
+  </Accordion>
+  <Accordion title="Night">
+    Shows where it is nighttime based on the sun's altitude.
+
+    | Color | Meaning |
+    |-------|---------|
+    | Black | Sun well below the horizon |
+    | Gray | Sun just below the horizon |
+
+    **Settings:**
+    - **Smooth**: Smooths the transition between day and night.
+  </Accordion>
+</AccordionGroup>
+
+## Data layers
+
+<AccordionGroup>
+  <Accordion title="Photo Maps">
+    Shows visible Photo Maps, with the most zoomed-in map on top. Add new maps in the [Photo Maps](/tools/photo-maps) tool.
+
+    **Settings:**
+    - **Load PDF tiles**: Loads higher-resolution PDF tiles for maps that have a PDF version. Slower to load.
+  </Accordion>
+  <Accordion title="Cell towers">
+    Shows nearby cell towers with a circle indicating location accuracy. Tower locations are approximate, sourced from OpenCelliD, Mozilla Location Service, and FCC Antenna Registrations. Tap a tower to navigate to it.
+  </Accordion>
+  <Accordion title="Paths">
+    Shows visible paths. Add new paths in the [Paths](/tools/paths) tool.
+
+    **Settings:**
+    - **Background color**: A background color rendered behind paths for better visibility.
+  </Accordion>
+  <Accordion title="Beacons">
+    Shows visible beacons. Add new beacons in the [Beacons](/tools/beacons) tool. Tap a beacon to navigate to it.
+  </Accordion>
+  <Accordion title="Tides">
+    Shows visible tides (time-dependent). Add new tides in the Tides tool.
+
+    **Settings:**
+    - **Show modeled tides on coastline**: Loads tides from the built-in model along the coastline.
+    - **Show tide phase**: Displays the current tide phase direction instead of a high/low icon.
+  </Accordion>
+  <Accordion title="Sightings">
+    Shows field guide sightings that have location data. The icon represents the classification (plant, bird, mammal, etc.). Tap a sighting to navigate to it.
+
+    **Settings:**
+    - **Show images**: Displays the field guide page's image instead of the category icon.
+  </Accordion>
+</AccordionGroup>
+
+## Overlay layers
+
+These layers display information in the corners of the map.
+
+<AccordionGroup>
+  <Accordion title="Navigation">
+    Draws a line between your location and the current navigation destination.
+  </Accordion>
+  <Accordion title="Location">
+    Shows your location, the direction you are facing (if you have a compass), and your GPS accuracy circle.
+
+    **Settings:**
+    - **Show GPS accuracy**: Toggles the GPS accuracy circle.
+    - **Large location indicator**: Makes the location marker larger.
+  </Accordion>
+  <Accordion title="Scale">
+    Shows a scale bar in the bottom-left corner for estimating distances on the map. Not configurable.
+  </Accordion>
+  <Accordion title="Elevation overlay">
+    Shows your elevation in the bottom-right corner. Not configurable.
+  </Accordion>
+  <Accordion title="Compass overlay">
+    Shows a compass in the top-right corner indicating where true north is on the map. Not configurable.
+  </Accordion>
+</AccordionGroup>

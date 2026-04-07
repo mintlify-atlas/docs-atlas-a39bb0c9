@@ -1,0 +1,83 @@
+---
+title: "Climate"
+description: "Explore 30-year historical climate data for any location, including temperature norms, precipitation patterns, climate classification, and ecological activity."
+---
+
+The Climate tool displays historical climate data for a given location. It uses a 30-year "climate normal" model derived from NASA satellite data to show what conditions are typically like at any point on the map, for any time of year — entirely offline.
+
+<CardGroup cols={2}>
+  <Card title="Historical temperatures" icon="thermometer">
+    Daily high and low temperature norms on an interactive chart
+  </Card>
+  <Card title="Precipitation" icon="cloud-rain">
+    Monthly precipitation totals to identify dry and wet seasons
+  </Card>
+  <Card title="Climate classification" icon="globe">
+    Automatic classification of your location's climate type
+  </Card>
+  <Card title="Ecology" icon="leaf">
+    Estimated activity periods for insects and other hazards
+  </Card>
+</CardGroup>
+
+## Temperature
+
+Historical high and low temperatures for the selected date are shown at the top of the screen. The chart displays:
+
+- **Red line** — historical daily high temperatures
+- **Blue line** — historical daily low temperatures
+- **Filled area** (bottom of chart) — the freezing point, to show when temperatures typically drop below 0°C
+
+Tap any point on the chart to jump to that date.
+
+## Precipitation
+
+Monthly precipitation totals for your selected location are shown alongside the temperature chart. Use this to identify seasonally dry or wet periods before your trip.
+
+<Warning>
+  Exercise extra caution with campfires during historically dry periods. Climate data cannot predict actual conditions — always check for local fire restrictions.
+</Warning>
+
+## Climate classification
+
+Trail Sense classifies the climate at your current location based on temperature and precipitation patterns. Different climate types bring different vegetation, terrain, and hazards. The classification helps you anticipate conditions for locations you may not be familiar with.
+
+## Ecology
+
+The ecology section shows estimated activity periods for animals that may affect your safety or comfort in the field.
+
+Currently shown where applicable:
+
+- **Biting flies/mosquitoes** — estimated active season (e.g., "Active from May to September")
+- **Ticks** — estimated active season
+
+Tap any activity entry to see more detailed timing ranges.
+
+## Changing the date
+
+You can change the date using any of these methods:
+
+- Tap the **calendar icon** above the chart to pick a specific date.
+- Tap the **arrow buttons** to move to the next or previous day.
+- **Long press the calendar** to jump to today's date.
+- **Tap a point on the chart** to jump to that date directly.
+
+## Changing the location
+
+By default, your current GPS location is used. To use a different location:
+
+1. Enter a new location in the input field below the chart.
+2. Adjust the elevation using the elevation input field if needed.
+
+## Accuracy
+
+<Note>
+  Climate normals represent 30-year averages and indicate what conditions are typically like — not what they will actually be. Large deviations from the norms are usually caused by storms or other weather events.
+</Note>
+
+Historic temperatures and precipitation are estimated using a custom 30-year climate normal model derived from:
+
+- **NASA Global Modeling and Assimilation Office — MERRA-2** (temperatures, 1991–2020)
+- **ERA5** (precipitation, 1991–2020)
+
+The same climate normal data is used by the [Weather tool](/tools/weather) to show daily temperature ranges and improve weather prediction accuracy.

@@ -1,0 +1,150 @@
+---
+title: "Navigation"
+description: "Use your phone's compass and GPS to navigate to beacons, follow bearings, and track your position in the field."
+---
+
+The Navigation tool is the core of Trail Sense's offline navigation. It combines your phone's compass and GPS to navigate to beacons, follow a set bearing, or see nearby paths — all without an internet connection.
+
+## Compass
+
+The compass can be used for both orientation and navigation. Your current bearing is displayed at the top of the screen.
+
+<Note>
+  The compass is not available if your device does not have a compass sensor.
+</Note>
+
+### Round compass
+
+The round compass is the default view when holding your phone horizontally.
+
+- **Pinch to zoom** the compass to change the nearby beacon radius.
+- By default, degree markings appear inside the dial. Enable **Settings > Navigation > Show compass dial bezel** to move them to a bezel around the outside instead.
+- The **azimuth indicator** highlights your current bearing on the compass (always facing the top of the device). It is shown by default and can be turned off in **Settings > Navigation > Show azimuth indicator**.
+- If your device has no compass sensor, you can still show the compass dial ticks by enabling **Settings > Navigation > Show dial ticks**. Without a sensor, moving your device will not change the compass direction.
+
+### Linear compass
+
+The linear compass appears when you hold your phone vertically.
+
+- Tap the camera icon on the right side of the screen to activate the **sighting compass**, which overlays the compass on a live camera viewfinder. Pinch to zoom the camera while the sighting compass is active.
+- Enable or disable the linear compass in **Settings > Navigation > Show linear compass**.
+
+### Nearby beacons
+
+Nearby beacons are shown as arrows around the compass, pointing toward each beacon. When you face a beacon, more information about it appears at the bottom of the screen.
+
+The following settings control nearby beacons:
+
+<AccordionGroup>
+  <Accordion title="Nearby beacon settings">
+    - **Settings > Navigation > Show nearby beacons**: Determines if nearby beacons are shown on the compass.
+    - **Settings > Navigation > Nearby beacon radius**: The maximum distance a beacon can be from your location to appear on the compass.
+    - **Settings > Navigation > Nearby beacons**: Limits the number of nearby beacons shown on the compass.
+  </Accordion>
+</AccordionGroup>
+
+### Layers
+
+Layers display additional information on the compass. Access layer settings in **Settings > Navigation** or by long-pressing the compass. For full details, see the [Map Layers](/tools/map-layers) guide.
+
+<Note>
+  The following layers are not available on the compass: Scale, Compass, Elevation.
+</Note>
+
+### North reference
+
+By default, the compass points to True North. You can configure it to point to magnetic north in the compass settings. The active north reference is displayed at the bottom of the screen.
+
+### Sun and moon
+
+The compass shows the direction of the sun and moon, letting you verify compass accuracy and navigate by celestial bodies. Configure this in **Settings > Navigation > Show sun/moon on compass**:
+
+| Option | Behavior |
+|--------|----------|
+| Always | Sun and moon are always shown |
+| When up | Shown only when above the horizon |
+| Never | Never shown |
+
+### Calibration
+
+Phone compasses drift and require frequent calibration. To calibrate, wave your phone in a **figure-8 pattern**. For a visual guide, tap the status icons in the bottom-left of the Navigation tool — this also shows details about your location accuracy.
+
+## Beacon navigation
+
+Tap the navigate button in the bottom-right to open the Beacons tool and select a destination. See the [Beacons](/tools/beacons) guide for details.
+
+While navigating to a beacon:
+
+- The beacon direction is displayed on the compass.
+- All other nearby beacons become transparent.
+- A navigation panel at the bottom of the screen shows:
+
+| Field | Description |
+|-------|-------------|
+| Name | The beacon name (tap to open it) |
+| Coordinates | The beacon's location |
+| Distance | Distance to the beacon |
+| Bearing | Bearing to the beacon |
+| ETA | Estimated time of arrival |
+| Elevation | Elevation of the beacon |
+| Elevation change | Difference between your elevation and the beacon's |
+| Notes | Any notes saved for the beacon (shown as an icon; tap to view) |
+
+Tap the **X** button to stop navigation.
+
+<Tip>
+  Long-press the navigation icon in the bottom-right to quickly create a beacon at your current location, with location and elevation pre-filled.
+</Tip>
+
+## Bearing navigation
+
+Tap the compass to set a bearing. The bearing is displayed on the compass and in the navigation panel. Tap the compass again or tap **X** to clear it.
+
+By default, a set bearing does not update as you move. Enable **Settings > Navigation > Lock bearing to location** to fix the bearing to your starting position — similar to placing a beacon at a distance and navigating to it.
+
+## Path navigation
+
+If the Paths map layer is enabled, nearby paths appear on the compass. The compass shows where the path is relative to your position. If Backtrack is running, your current position on the path is shown. See the [Paths](/tools/paths) guide for more information.
+
+## Location
+
+Your current location is shown at the top of the screen. Tap it to see details:
+
+- **Share**: Copy to clipboard, share as a QR code, open in a map app, or send as text.
+- **Format**: View your location in a different coordinate format. This change is temporary and does not affect your default setting in **Settings > Units > Coordinate format**.
+- **Accuracy**: GPS accuracy.
+- **Satellites**: Number of satellites used.
+- **Time since last fix**: How long ago the location was last updated.
+- **Datum**: Always WGS 84.
+
+<Tip>
+  Long-press the location display to open the share menu directly.
+</Tip>
+
+## Elevation
+
+Your elevation is shown in the top-left of the screen. Tap it to see an elevation history chart.
+
+<Note>
+  Elevation history is only available if Backtrack or the weather monitor is running. See the [Paths](/tools/paths) or Weather guide for details. Use the **Last 24h** dropdown at the top of the history panel to adjust the time range.
+</Note>
+
+## Speed
+
+Your speed is shown in the top-right. Change the source in **Settings > Navigation > Speedometer**:
+
+<AccordionGroup>
+  <Accordion title="Speedometer sources">
+    - **Current speed (GPS)**: Speed reported by GPS.
+    - **Average speed (Backtrack)**: Average speed from Backtrack. Requires Backtrack to be running.
+    - **Current speed (Pedometer)**: Speed from your phone's pedometer. Requires the pedometer to be running.
+    - **Average speed (Pedometer)**: Average speed from the pedometer since tracking started. Requires the pedometer to be running.
+  </Accordion>
+</AccordionGroup>
+
+## Widgets
+
+The following widgets can be placed on your device's home screen or viewed in-app:
+
+- **Elevation**: Shows your current elevation.
+- **Location**: Shows your current location.

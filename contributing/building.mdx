@@ -1,0 +1,156 @@
+---
+title: "Building Trail Sense"
+description: "How to set up your development environment and build Trail Sense from source."
+---
+
+This page explains how to get Trail Sense building on your machine, what the build variants are, and how to run the tests.
+
+## Prerequisites
+
+Before you begin, install the following:
+
+- **[Android Studio](https://developer.android.com/studio)** (latest stable release recommended)
+- **Android SDK** — installed automatically by Android Studio; accept the SDK license agreements when prompted
+- **JDK 11 or later** — bundled with Android Studio; no separate installation needed in most cases
+
+## Clone and open the project
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/kylecorry31/Trail-Sense.git
+    cd Trail-Sense
+    ```
+  </Step>
+  <Step title="Open in Android Studio">
+    Launch Android Studio and select **File > Open**, then navigate to the cloned `Trail-Sense` directory and click **OK**.
+
+    Android Studio will sync the Gradle project automatically. Wait for the sync to complete before proceeding.
+  </Step>
+  <Step title="Select a build variant">
+    In Android Studio, open the **Build Variants** panel (usually in the bottom-left corner) and choose the variant you want to build. See the [Build variants](#build-variants) section below for details.
+  </Step>
+  <Step title="Build the app">
+    Select **Build > Make Project** (`Ctrl+F9` / `Cmd+F9`) to compile, or click **Run** (`Shift+F10` / `Ctrl+R`) to build and deploy directly to a connected device or emulator.
+  </Step>
+</Steps>
+
+## SDK versions
+
+From `app/build.gradle.kts`:
+
+| Setting | Value |
+|---|---|
+| `compileSdk` | 36 |
+| `targetSdk` | 36 |
+| `minSdk` | 23 (Android 6.0 Marshmallow) |
+| `applicationId` | `com.kylecorry.trail_sense` |
+| Java compatibility | Java 11 |
+
+## Build variants
+
+Trail Sense has several build variants defined in `app/build.gradle.kts`:
+
+<Tabs>
+  <Tab title="Release builds">
+    | Variant | Description |
+    |---|---|
+    | `release` | Production build for F-Droid. Minification and resource shrinking are enabled. |
+    | `playStore` | Same as `release`, intended for Google Play distribution. |
+    | `github` | Same as `release`, signed with the dev signing config for GitHub releases. |
+  </Tab>
+  <Tab title="Development builds">
+    | Variant | Description |
+    |---|---|
+    | `debug` | Local development build. Debug features are enabled (see below). |
+    | `staging` | Release build with `.staging` app ID suffix and `-staging` version suffix. Useful for testing release configuration alongside a production install. |
+  </Tab>
+  <Tab title="Nightly builds">
+    | Variant | Description |
+    |---|---|
+    | `nightly` | Debug build signed with the nightly key. App ID suffix: `.nightly`. Version suffix: `-nightly-<date>`. |
+    | `nightlyRelease` | Release build signed with the nightly key. App ID suffix: `.nightly_release`. |
+  </Tab>
+</Tabs>
+
+### Debug-only features
+
+When running a `debug` build, Trail Sense enables additional diagnostic features:
+
+- The Weather tool's barometer chart shows unsmoothed readings in the background.
+- Weather history, elevation history, path elevations, and the latest cloud scan are logged as CSV files to `files/debug` in Trail Sense's app data directory.
+- Weather settings shows timing statistics for the weather monitor service.
+- Paths show timing statistics for the backtrack service.
+
+## Running tests
+
+<Tabs>
+  <Tab title="Unit tests">
+    Unit tests run on the JVM and do not require a device or emulator.
+
+    ```bash
+    ./gradlew test
+    ```
+
+    Or in Android Studio: right-click the `app/src/test` directory and select **Run Tests**.
+
+    Trail Sense uses JUnit Jupiter (JUnit 5). Algorithm unit tests should be based on expected outputs from a trusted source or hand-calculated results.
+  </Tab>
+  <Tab title="Android instrumented tests">
+    Instrumented tests run on a connected Android device or emulator.
+
+    ```bash
+    ./gradlew connectedAndroidTest
+    ```
+
+    Or in Android Studio: right-click the `app/src/androidTest` directory and select **Run Tests**.
+
+    The test runner is `androidx.test.runner.AndroidJUnitRunner`. UI automation tests use UIAutomator.
+  </Tab>
+</Tabs>
+
+## Project structure
+
+Trail Sense is a single-module Android project:
+
+```
+Trail-Sense/
+├── app/                        # Main application module
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/kylecorry/trail_sense/
+│   │   │   │   ├── plugin/     # Sample plugin implementation
+│   │   │   │   ├── plugins/    # Plugin system core (registration, loader)
+│   │   │   │   ├── tools/      # Feature tools (navigation, weather, etc.)
+│   │   │   │   └── shared/     # Shared utilities and data
+│   │   │   └── res/            # Android resources
+│   │   ├── test/               # JVM unit tests
+│   │   └── androidTest/        # Instrumented tests
+│   └── build.gradle.kts
+├── build.gradle.kts
+└── settings.gradle.kts
+```
+
+## Key technologies
+
+| Technology | Role |
+|---|---|
+| Kotlin | Primary language |
+| Android SDK (API 23–36) | Platform target |
+| Gradle (KTS) | Build system |
+| AndroidX Room | Local SQLite database |
+| AndroidX WorkManager | Background task scheduling |
+| AndroidX Navigation | Fragment-based navigation |
+| CameraX | Camera access for photo maps and QR scanner |
+| Andromeda | Internal utility library (sensors, IPC, canvas, etc.) |
+| JUnit Jupiter | Unit testing |
+| UIAutomator | UI automation testing |
+| Mockito-Kotlin | Mocking in unit tests |
+
+## APK size requirement
+
+The release APK must stay **under 10 MB**. This is a hard constraint — features that would significantly increase the APK size may be rejected. Minification (`isMinifyEnabled = true`) and resource shrinking (`isShrinkResources = true`) are enabled in all release build types to keep the size down.
+
+<Tip>
+  If you are adding new assets or dependencies, check the APK size impact by building the `release` variant and inspecting the output with Android Studio's **APK Analyzer** (**Build > Analyze APK**).
+</Tip>

@@ -1,0 +1,192 @@
+---
+title: "Paths"
+description: "Record your route with Backtrack, create and import paths, view elevation charts, and export GPX files."
+---
+
+The Paths tool records waypoints while you hike and lets you follow or revisit trails. Paths appear on maps that have the Paths layer enabled.
+
+## Backtrack
+
+Backtrack automatically records a path while you hike.
+
+<Steps>
+  <Step title="Start Backtrack">
+    Tap the start button in the bottom-right corner of the screen. A notification appears showing how far you have traveled.
+  </Step>
+  <Step title="Adjust the recording interval">
+    Tap the time under the **Backtrack** label in the bottom-left and enter a new interval.
+  </Step>
+  <Step title="Stop Backtrack">
+    Tap the stop button in the notification, or tap the stop button in the bottom-right corner.
+  </Step>
+</Steps>
+
+### Cell signal recording
+
+Backtrack can record the cell signal strength at each point. Enable this in **Settings > Paths > Record cell signal**. If **Settings > Navigation > Last signal beacon** is also enabled, a beacon is automatically created for the last known location with a cell signal. See the [Beacons](/tools/beacons) guide for more information.
+
+### Backtrack history
+
+By default, Backtrack paths are temporary and deleted after the number of days set in **Settings > Paths > Backtrack history**. To keep a Backtrack path permanently, tap the menu button on the path row and select **Keep forever**.
+
+## Creating a path manually
+
+<Steps>
+  <Step title="Open the creation menu">
+    Tap the **+** button in the bottom-right corner.
+  </Step>
+  <Step title="Select Path">
+    Tap **Path**.
+  </Step>
+  <Step title="Name the path">
+    Give the path a name and tap **OK**.
+  </Step>
+  <Step title="Add points">
+    Tap **+ Point** to add a point at your current location. Repeat as needed.
+  </Step>
+</Steps>
+
+## Importing paths
+
+If you have tracks or routes saved in a GPX file, you can import them into Trail Sense:
+
+<Steps>
+  <Step title="Open the creation menu">
+    Tap the **+** button in the bottom-right corner.
+  </Step>
+  <Step title="Select GPX File">
+    Tap **GPX File**.
+  </Step>
+  <Step title="Choose a file">
+    Select the GPX file from your device.
+  </Step>
+  <Step title="Confirm the import">
+    Uncheck any paths you don't want to import, then tap **OK**.
+  </Step>
+</Steps>
+
+The paths are created in the currently open group.
+
+<Tip>
+  Enable **Settings > Paths > Simplify paths on import** to automatically simplify imported paths. This reduces point count and can improve accuracy by removing GPS errors.
+</Tip>
+
+## Viewing a path
+
+Tap a path in the list to open its detail page. The following information is shown:
+
+<CardGroup cols={2}>
+  <Card title="Map" icon="map">
+    Drag to pan, pinch to zoom. Tap a point to select it. A scale is shown in the bottom-right. Tap the expand button to make the map larger.
+  </Card>
+  <Card title="Elevation chart" icon="chart-line">
+    Shows the path's elevation over distance. Tap a point on the chart to select it on the map.
+  </Card>
+  <Card title="Statistics" icon="chart-bar">
+    Duration, distance, number of points, difficulty estimate, total ascent, total descent, lowest point, and highest point.
+  </Card>
+  <Card title="Selected point" icon="location-dot">
+    Shows the time, cell signal strength, elevation, and slope at the selected point. Use the point menu to navigate to it, create a beacon, or delete it.
+  </Card>
+</CardGroup>
+
+To view the full list of points, tap the menu button in the top-right and select **Points**. Tap a point to select it on the map, or tap its menu to navigate to it, create a beacon, or delete it.
+
+## Path styles
+
+Adjust path appearance from the dropdowns at the top of the path detail screen:
+
+- **Line style**: The style of the path line.
+- **Line color**: The color of the path line. Set the default in **Settings > Navigation > Default path color**.
+- **Point style**: Controls what information is shown at each recorded point.
+
+<AccordionGroup>
+  <Accordion title="Point style options">
+    - **None**: No points shown.
+    - **Cell signal**: Show cell signal strength at each point.
+    - **Elevation**: Show elevation at each point.
+    - **Time**: Show the time each point was recorded.
+    - **Slope**: Show the slope at each point.
+  </Accordion>
+</AccordionGroup>
+
+A key below the path map explains the colors used. Set the default line style in **Settings > Paths > Default path style**.
+
+## Simplifying a path
+
+Simplifying a path reduces the number of points, improving rendering performance and potentially removing GPS errors.
+
+<Steps>
+  <Step title="Open the path">
+    Tap the path to open its detail page.
+  </Step>
+  <Step title="Open the menu">
+    Tap the menu button in the top-right.
+  </Step>
+  <Step title="Select Simplify path">
+    Choose **Simplify path** and select the desired quality level.
+  </Step>
+</Steps>
+
+<Warning>
+  Simplification cannot be undone. High quality removes fewer points; low quality removes more.
+</Warning>
+
+## Navigating to a path
+
+Open the path and tap the **Navigate** button at the bottom. This opens the Navigation tool, navigating to the nearest recorded waypoint on the path. Alternatively, tap the menu button on the path row and select **Navigate**.
+
+By default, navigation targets recorded waypoints only. Disable **Settings > Paths > Only navigate to recorded points** to allow navigation to any position on the path (treating the path as straight lines between points).
+
+## Path visibility
+
+Control which paths appear on maps by tapping the eye icon on the right side of the path row. They will appear on any map with the Paths layer enabled.
+
+To show or hide all paths in a group at once, tap the menu button on the group row and select **Show all** or **Hide all**.
+
+## Deleting a path
+
+Tap the menu button on the path row and select **Delete**.
+
+## Exporting paths
+
+<Tabs>
+  <Tab title="Export a group">
+    Open the group, tap the menu button in the top-right, select **Export**, uncheck any paths to exclude, then tap **OK**. Paths are exported as a GPX file.
+  </Tab>
+  <Tab title="Export a single path">
+    Tap the menu button on the path row and select **Export**.
+  </Tab>
+</Tabs>
+
+## Organizing paths
+
+You can organize paths into groups:
+
+- **Create a group**: Tap the **+** button in the bottom-right and select **Group**. Give it a name and tap **OK**.
+- **Add to a group**: Any path or group created while a group is open is added to that group.
+- **Move a path**: Tap the menu button on the path row, select **Move to**, and choose the target group.
+- **Rename a group**: Tap the menu button on the group row and select **Rename**.
+- **Delete a group**: Tap the menu button on the group row and select **Delete**. This also deletes all paths within the group.
+
+## Searching for paths
+
+Use the search bar at the top of the path list to search across the current group and all subgroups. Tap the menu button in the top-right and select **Sort** to sort paths by distance away, time, length, or name.
+
+## Performance
+
+If you experience rendering slowdowns with many paths, enable **Settings > Paths > Fast path rendering** for faster rendering at the cost of appearance quality.
+
+## Quick action
+
+Enable the **Backtrack** quick action in the tab settings. Tap the quick action button to toggle Backtrack on or off. Long-press the button to open the Paths tool directly.
+
+## Widgets
+
+The following widgets can be placed on your device's home screen or viewed in-app:
+
+- **Backtrack**: Displays the distance traveled if Backtrack is enabled.
+
+## Video guide
+
+A user-created video guide is available for Backtrack: [Trail Sense: Learning How To Use BackTrack To Track Cell Service On Hikes](https://www.youtube.com/watch?v=7IC69LgBcRk) by DeathfireD on YouTube.

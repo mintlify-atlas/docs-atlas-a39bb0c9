@@ -1,0 +1,192 @@
+---
+title: "Astronomy"
+description: "Track sunrise and sunset times, moon phases, eclipses, meteor showers, and view the sky in augmented reality — all calculated offline for your location."
+---
+
+The Astronomy tool shows when the sun and moon are up, calculates astronomical events at your location, and lets you visualize the sky in real time using your phone's camera.
+
+<CardGroup cols={2}>
+  <Card title="Sun & moon times" icon="sun">
+    Exact rise, set, and twilight times for any date at your location
+  </Card>
+  <Card title="Sky chart" icon="chart-area">
+    Altitude of the sun and moon throughout the day on a visual chart
+  </Card>
+  <Card title="Eclipses & meteor showers" icon="meteor">
+    Upcoming lunar and solar eclipses, and active meteor showers
+  </Card>
+  <Card title="Augmented reality" icon="camera">
+    View sun and moon paths overlaid on your live camera feed
+  </Card>
+</CardGroup>
+
+## Selecting a date
+
+By default, today's date is selected. To change it:
+
+- Tap the **calendar icon** at the top of the screen to pick a date. The calendar shows moon phases, active meteor showers, and eclipses for each day.
+- Tap the **arrow buttons** to move to the next or previous day.
+- **Long press the calendar** to jump back to today.
+- Tap the **search icon** to find the next occurrence of a specific astronomical event at your location (such as the next full moon or meteor shower).
+
+<Note>
+  The time until sunrise/sunset (shown at the top of the screen) always reflects today, regardless of the date you have selected.
+</Note>
+
+## Time until sunrise/sunset
+
+The countdown to the next sunrise or sunset is shown at the top of the screen. This respects the **Sunrise/sunset times** setting in **Settings > Astronomy**. See the [Sun section](#sun) below for descriptions of each twilight type.
+
+## Sky chart
+
+The chart displays the altitude (height above the horizon) of the sun and moon throughout the selected day. The X-axis is time; the Y-axis is altitude.
+
+- Tap the **sun or moon icon** on the chart to jump to its current position.
+- Tap anywhere on the chart to see the sun or moon position at that time. A slider appears so you can scrub through the day.
+
+To keep the current time centered, enable **Keep sun/moon centered** in **Settings > Astronomy**. When today is selected, the chart shows 12 hours before and after the current time. When a different date is selected, it shows the full day.
+
+## Sun
+
+All times respect the **Sunrise/sunset times** setting in **Settings > Astronomy**.
+
+The time of sunrise, sunset, and solar noon — plus the total length of daylight — are shown below the chart. Tap that section to see full sun details:
+
+<AccordionGroup>
+  <Accordion title="Twilight definitions">
+    | Type | Description |
+    | --- | --- |
+    | **Actual** | Sun is at the horizon — the moment of true sunrise or sunset |
+    | **Civil** | Sun is 0–6° below the horizon — enough light to see objects clearly |
+    | **Nautical** | Sun is 6–12° below the horizon — the horizon is visible but objects are unclear |
+    | **Astronomical** | Sun is 12–18° below the horizon — completely dark, ideal for stargazing |
+  </Accordion>
+  <Accordion title="Additional sun details">
+    - **Peak altitude** — the highest point the sun reaches in the sky, in degrees
+    - **Daylight** — total duration of sunlight
+    - **Night** — total duration of darkness
+    - **Season** — the current astronomical season (spring, summer, fall, or winter) based on Earth's position
+    - **Altitude** — the sun's current angle above the horizon, in degrees
+    - **Direction** — the compass direction the sun is currently in, in degrees
+  </Accordion>
+</AccordionGroup>
+
+## Moon
+
+The time of moonrise, moonset, and lunar noon are shown below the chart, along with the current moon phase and illumination percentage. Tap that section for full moon details:
+
+<AccordionGroup>
+  <Accordion title="Moon details">
+    - **Times** — moonrise, moonset, and lunar noon
+    - **Moon phase** — the phase as it appears in the sky
+    - **Illumination** — percentage of the moon's surface that is illuminated (100% = full moon, 0% = new moon)
+    - **Peak altitude** — the highest point the moon reaches in the sky, in degrees
+    - **Supermoon** — shown when the moon is closer to Earth than usual, making it appear larger and brighter
+  </Accordion>
+</AccordionGroup>
+
+## Meteor showers
+
+If a meteor shower peak falls on the selected date at your location, it appears in the list with start, peak, and end times, plus the average hourly rate. Tap the entry for full details:
+
+- **Name** — the name of the meteor shower
+- **Times** — start, peak, and end
+- **Rate** — average meteors per hour
+- **Peak altitude** — highest point of the radiant (the apparent origin of the meteors), in degrees
+- **Peak direction** — compass direction of the radiant at peak
+
+## Lunar eclipses
+
+If a lunar eclipse occurs on the selected date at your location, it appears in the list with start, peak, and end times, plus the obscuration percentage. Tap for full details:
+
+- **Times** — start, peak, and end
+- **Duration** — total length of the eclipse
+- **Obscuration** — percentage of the moon that is eclipsed
+- **Magnitude** — fraction of the moon's diameter covered at peak
+- **Peak altitude** — moon's altitude at peak, in degrees
+- **Peak direction** — compass direction of the moon at peak
+
+## Solar eclipses
+
+If a solar eclipse occurs on the selected date at your location, it appears in the list with start, peak, and end times, plus the obscuration percentage. Tap for full details:
+
+- **Times** — start, peak, and end
+- **Duration** — total length of the eclipse
+- **Obscuration** — percentage of the sun that is eclipsed
+- **Magnitude** — fraction of the sun's diameter covered at peak
+- **Peak altitude** — sun's altitude at peak, in degrees
+- **Peak direction** — compass direction of the sun at peak
+
+## Alerts
+
+### Sunset alerts
+
+To avoid being caught outside after dark, set an advance notification for sunset.
+
+<Steps>
+  <Step title="Enable sunset alerts">
+    Go to **Settings > Astronomy** and turn on **Sunset alerts**.
+  </Step>
+  <Step title="Set advance notice">
+    Adjust **Sunset alert time** to choose how far in advance you want to be notified.
+  </Step>
+  <Step title="Configure alarm channel (optional)">
+    Enable **Settings > Astronomy > Use alarm for sunset alert** to play an alarm sound even when media and notifications are muted.
+  </Step>
+</Steps>
+
+### Sunrise alerts
+
+To make sure you're awake before dawn, configure a sunrise notification.
+
+<Steps>
+  <Step title="Enable sunrise alerts">
+    Go to **Settings > Astronomy** and turn on **Sunrise alerts**.
+  </Step>
+  <Step title="Set advance notice">
+    Adjust **Sunrise alert time** to choose how much advance notice you want.
+  </Step>
+  <Step title="Configure alarm channel (optional)">
+    Enable **Settings > Astronomy > Use alarm for sunrise alert** to play an alarm sound even when media and notifications are muted.
+  </Step>
+</Steps>
+
+### Astronomy event alerts
+
+To receive notifications for upcoming astronomical events at your location, go to **Settings > Astronomy** and enable the alerts you want. You can receive notifications for:
+
+- Meteor showers
+- Lunar eclipses
+- Solar eclipses
+
+Alerts appear up to 24 hours before the event start time.
+
+## View in 3D (augmented reality)
+
+If your phone has a compass, a **View in 3D** button appears on the Astronomy tool. Tapping it opens the Augmented Reality tool, showing you where the sun and moon will be throughout the selected day overlaid on your live camera feed.
+
+- The sun's path is shown in yellow; the moon's path in white.
+- A larger marker indicates the current time and shows the moon phase.
+- Past times are shown lighter.
+- Bring the sun or moon into the center reticle to see the time for that position.
+- Change the previewed date using the bottom panel.
+
+To disable the camera (showing a black background instead), go to **Settings > Astronomy** and turn off **Use camera for 3D viewing**.
+
+<Tip>
+  If the 3D view is misaligned, tap the compass icon in the top-left of the Augmented Reality tool to calibrate using the sun or moon as a reference.
+</Tip>
+
+## Quick action
+
+You can add **Sunset Alert** and **Sunrise Alert** quick actions to any tab via that tab's settings. Tap the button to toggle the alert on or off.
+
+## Widgets
+
+The following widgets can be placed on your device's home screen or viewed in-app:
+
+| Widget | Description |
+| --- | --- |
+| **Sun** | Time of the next sunrise or sunset |
+| **Moon** | Current moon phase |
+| **Sun & moon chart** | Chart of the sun and moon altitude throughout the day |

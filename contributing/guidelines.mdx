@@ -1,0 +1,124 @@
+---
+title: "Contributing Guidelines"
+description: "How to contribute to Trail Sense through feedback, translations, code, and more."
+---
+
+Trail Sense welcomes contributions of all kinds. Before diving in, read this page carefully — it explains how to participate, what the maintainer will and won't accept, and the policies that apply to all contributions.
+
+## Ways to participate
+
+- **Post a feature idea, bug report, or question** — Use [GitHub Discussions](https://github.com/kylecorry31/Trail-Sense/discussions/new/choose). Do not open GitHub Issues.
+- **Test nightly builds** — Join the [nightly build discussion](https://github.com/kylecorry31/Trail-Sense/discussions/1940) to get early access.
+- **Test experimental features** — See the [experimental features discussion](https://github.com/kylecorry31/Trail-Sense/discussions/2099).
+- **Translate the app** — See the [Translations](#translations) section below.
+
+<Warning>
+  Do not create new GitHub Issues. Issues are reserved for maintainers only. Use [Discussions](https://github.com/kylecorry31/Trail-Sense/discussions/new/choose) for feature ideas, bug reports, and questions.
+</Warning>
+
+Before posting, search existing [issues](https://github.com/kylecorry31/Trail-Sense/issues) and [discussions](https://github.com/kylecorry31/Trail-Sense/discussions) (both open and closed) to see if your topic has already been addressed.
+
+## Code contributions
+
+If you want to contribute a new feature, start a feature discussion before writing any code. This lets the maintainer confirm whether the feature will be accepted into Trail Sense. If it won't be accepted, you can always fork the repo and build your own version.
+
+All incoming pull requests go through a code review to verify they align with the codebase architecture and that the feature works as intended.
+
+### Help-wanted issues
+
+Issues tagged `help-wanted` are open for community contribution at any time. These are usually low on the maintainer's list but are welcome additions. To pick one up:
+
+1. Leave a comment on the issue stating that you are working on it, or ask for more details.
+2. If possible, provide a timeline so the maintainer knows which release to target.
+3. Submit a pull request to `main`. The maintainer will conduct a code review.
+
+If you want to work on an issue that is **not** tagged `help-wanted`, contact the maintainer first — it may lack details, may not be ready for implementation yet, or the maintainer may want to implement it themselves.
+
+### Discussion etiquette
+
+When posting a discussion:
+
+- Be civil and constructive.
+- If reporting a bug, include all relevant details to help reproduce the issue.
+- If disagreeing with a change, explain why and how it could be improved.
+- Provide research or evidence where applicable so the maintainer can cross-verify.
+
+## Why features get rejected
+
+Common reasons a feature request may not be accepted:
+
+- Doesn't fit Trail Sense's use cases
+- Low frequency of use (edge case) relative to implementation effort
+- Not backed by science or research
+- Requires significant user effort (external data, many steps, external tools)
+- Dangerous to the user or their device
+- Requires internet access (may be a better fit as a plugin)
+- Significantly increases APK size (the APK must stay under 10 MB)
+- Clutters the UI
+- High maintenance burden or likely to cause user confusion
+- Not technically feasible or would be inaccurate
+
+## Survival Guide contributions
+
+The Survival Guide is heavily curated. All content must be easy to follow and relevant to wilderness survival for the average person. Advanced topics and bushcraft are out of scope.
+
+The maintainer sells a physical copy of the Survival Guide, so all content must be written by them. You are welcome to suggest areas to improve or add, but do not submit new guide content directly.
+
+## Generative AI policy
+
+Generative AI use is allowed with extreme caution. All AI-generated content must be fully verified by a person (maintainer and contributor) before submission. The contributor is responsible for verifying accuracy and fit with the existing codebase — code style, architecture, and correctness — before requesting a review.
+
+AI-generated content tends to be verbose, include unnecessary details, or be incorrect. Review and edit thoroughly before submitting. All contributors must be able to answer questions about every piece of code or content in their PRs, regardless of how it was generated.
+
+<AccordionGroup>
+  <Accordion title="Low risk — generally allowed">
+    These areas are low risk. Most of this work can also be done by conventional (non-AI) tools.
+
+    - Grammar and spelling checking and correction, with minimal changes to the actual content
+    - Low-effort linting fixes
+    - Translation of text in discussions
+    - Translation of the app description and changelogs, as long as the translator is **proficient in both languages** and can verify accuracy
+    - Scripts that don't run in production code and don't generate artifacts used in production (experimentation, automation)
+    - Unit tests — algorithm unit tests must be based on an expected output from a trusted source or hand-calculated results
+    - UI automation tests
+    - Writing discussions — any claims or algorithms must be confirmed through human research, ideally with sources cited
+    - Writing changelogs
+  </Accordion>
+
+  <Accordion title="Medium risk — allowed with extra caution">
+    Use AI for these areas only with careful human verification.
+
+    - Translation of text content, as long as the translator is **proficient in both languages** and can verify accuracy
+    - Scripts for generating models or data used in the app — accuracy must be verified through tests
+    - Boilerplate generation — something that can be easily compared to a reference implementation, typically a copy-paste with minor changes
+    - Conversion from one programming language to another, as long as unit tests verify accuracy (JetBrains IDEs have a built-in Java-to-Kotlin converter that is often a better starting point)
+    - Applying a migration after updating a dependency, if the migration steps are clearly documented by the dependency's author
+
+    Some features may also be considered medium risk if they have little impact on accuracy or reliability — ask before assuming.
+  </Accordion>
+
+  <Accordion title="High risk — restricted">
+    Anything not listed in the low or medium risk categories is high risk. Generative AI is restricted in these areas and may only be used if you are highly proficient in the subject matter and can fully verify the accuracy of every output.
+
+    This includes all algorithm implementations, core navigation and sensor logic, scientific calculations, and any feature that affects Trail Sense's accuracy or reliability.
+  </Accordion>
+</AccordionGroup>
+
+## Translations
+
+App strings, guides, and store metadata are all translated through Weblate:
+
+- **In-app strings**: [hosted.weblate.org/projects/trail-sense/trail-sense-android](https://hosted.weblate.org/projects/trail-sense/trail-sense-android/)
+- **Guides**: [hosted.weblate.org/projects/trail-sense/trail-sense-user-guide](https://hosted.weblate.org/projects/trail-sense/trail-sense-user-guide/)
+- **Store metadata**: [hosted.weblate.org/projects/trail-sense/trail-sense-store-metadata](https://hosted.weblate.org/projects/trail-sense/trail-sense-store-metadata/)
+
+All code and translation contributors are credited in the Licenses section of Trail Sense settings, updated weekly.
+
+## Forking
+
+Trail Sense is licensed under the [MIT license](https://github.com/kylecorry31/Trail-Sense/blob/main/LICENSE). You are free to fork the repository and create your own version. If you do, please change the following to distinguish your app from Trail Sense:
+
+- App name
+- Package name
+- Support email
+- App icon (optional but recommended)

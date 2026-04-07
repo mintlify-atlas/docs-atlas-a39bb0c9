@@ -1,0 +1,154 @@
+---
+title: "Weather"
+description: "Predict incoming weather offline using barometric pressure history, 30-year climate normals, and cloud observations — no internet required."
+---
+
+The Weather tool provides offline weather prediction by combining your phone's barometer readings with historical climate data and cloud observations. It does not use the internet at any point.
+
+<CardGroup cols={2}>
+  <Card title="Weather prediction" icon="cloud-bolt">
+    Pressure-based forecasting with storm detection and timing estimates
+  </Card>
+  <Card title="Weather monitor" icon="chart-line">
+    Background service that records pressure history automatically
+  </Card>
+  <Card title="Storm alerts" icon="triangle-exclamation">
+    Notifications when rapid pressure drops indicate an incoming storm
+  </Card>
+  <Card title="Weather details" icon="list">
+    Pressure chart, temperature, humidity, clouds, and weather fronts
+  </Card>
+</CardGroup>
+
+## Weather prediction
+
+The weather prediction appears at the top of the screen. It factors in:
+
+- **Pressure history** — recorded by your barometer over time
+- **Historical temperatures** — 30-year climate normals from NASA MERRA-2 data
+- **Cloud observations** — logged via the [Clouds tool](/tools/clouds)
+
+Trail Sense also estimates when a weather change will occur. If clouds indicate a weather front, it shows an approximate time. Otherwise, it uses vaguer terms like "soon" or "later."
+
+<Note>
+  If the weather monitor is off, pressure only updates when you open the Weather tool. For the most accurate predictions, enable the weather monitor to record every 30 minutes.
+</Note>
+
+You can adjust how sensitive the prediction is in **Settings > Weather > Forecast sensitivity**. Higher sensitivity detects more patterns but may produce more false predictions.
+
+## Weather monitor
+
+The weather monitor runs in the background and continuously records pressure history.
+
+<Steps>
+  <Step title="Start the monitor">
+    Tap the start icon at the bottom-right of the Weather tool. A persistent notification appears showing the current prediction.
+  </Step>
+  <Step title="Set the recording frequency">
+    Tap the time shown under the weather monitor label (bottom-left) and enter a new interval.
+  </Step>
+  <Step title="Grant location permission">
+    For better accuracy, grant Trail Sense **Location** permission. This lets the app determine your elevation via GPS and convert barometric pressure to sea level pressure.
+  </Step>
+  <Step title="Stop the monitor">
+    Tap the stop icon at the bottom-right, or use the stop option in the notification.
+  </Step>
+</Steps>
+
+### Notification customization
+
+In **Settings > Weather**, you can configure the weather monitor notification to display:
+
+- **Pressure** — the current barometric pressure
+- **Temperature** — the current temperature (see the Thermometer guide for details)
+
+You can also enable **daily weather notifications** in **Settings > Weather > Daily weather notification**. The notification time is configurable in **Settings > Weather > Daily weather time**. The weather monitor must be active for these to appear.
+
+To silence the monitor notification, disable it in Android's notification settings for Trail Sense.
+
+## Storm alert
+
+When the weather monitor is active, Trail Sense can notify you when a storm is detected.
+
+<Steps>
+  <Step title="Enable storm alerts">
+    Go to **Settings > Weather** and turn on **Storm alert**.
+  </Step>
+  <Step title="Adjust sensitivity">
+    Use **Settings > Weather > Storm sensitivity** to tune the alert threshold. Higher sensitivity may trigger false alerts; lower sensitivity may miss some storms.
+  </Step>
+  <Step title="Configure the alarm channel (optional)">
+    Enable **Settings > Weather > Use alarm for storm alert** to play an alarm sound even when media and notifications are muted. Enable **Settings > Weather > Mute alarm at night** to restrict the alarm to daytime only.
+  </Step>
+</Steps>
+
+<Warning>
+  Storm alerts are a best-effort prediction based on sensor data. If you observe storm clouds approaching, trust your instincts and seek shelter regardless of what Trail Sense shows.
+</Warning>
+
+## Weather details
+
+The Weather tool shows additional detail beyond the top-level prediction.
+
+### Alerts
+
+The tool displays alerts when a storm is detected or when historical temperatures indicate unusually hot or cold conditions for your location and date.
+
+### Pressure
+
+A pressure history chart appears at the top of the screen.
+
+| Pressure trend | Meaning |
+| --- | --- |
+| Falling | Possible incoming storm |
+| Rising | Clearing weather |
+| Steady | No significant change expected |
+
+The current pressure value and tendency (rate of change) are shown below the chart, along with the current pressure system (low or high). Tap the pressure system label for a description. You can adjust how much history is shown in **Settings > Weather > Pressure history**.
+
+### Temperature
+
+The current temperature is shown in the weather list, sourced from historical climate data or your device's onboard thermometer. Daily high and low temperatures from historical data are also shown.
+
+- Tap the **current temperature** to see a temperature history chart.
+- Tap the **high/low temperatures** to see a 24-hour temperature prediction chart based on climate normals.
+
+### Humidity
+
+If your device has a humidity sensor, the current humidity is displayed. Tap it to see a humidity history chart.
+
+### Clouds
+
+The most recently logged cloud type appears in the weather list. Tap it to read a description of that cloud type. Log clouds using the [Clouds tool](/tools/clouds).
+
+### Weather front
+
+The current weather front is shown in the weather list. Fronts typically signal weather changes and are associated with precipitation and wind shifts. Tap the entry for a description.
+
+## Exporting weather data
+
+To export recorded pressure, temperature, and humidity readings, go to **Settings > Weather > Export weather readings**. Data is saved as a CSV file.
+
+## Quick action
+
+You can add a **Weather Monitor** quick action to any tab in the app settings for that tab. Tap the button to toggle the weather monitor on or off.
+
+## Accuracy
+
+<Warning>
+  Weather prediction is a best guess based on available sensor data. It is not a substitute for a professional forecast. If conditions around you suggest an approaching storm, seek shelter — do not wait for Trail Sense to confirm it.
+</Warning>
+
+Climate normals (historic temperatures) represent the 30-year average for a location and indicate typical conditions. Actual values may differ due to storms or other weather events, but should remain reasonably close to the normals.
+
+Historic temperatures are estimated using a custom 30-year climate normal model derived from **NASA Global Modeling and Assimilation Office — MERRA-2** data (1991–2020).
+
+## Widgets
+
+The following widgets can be placed on your device's home screen or viewed in-app:
+
+| Widget | Description |
+| --- | --- |
+| **Weather** | Current weather prediction and temperature |
+| **Pressure** | Current pressure and tendency arrow |
+| **Pressure chart** | A chart of recent pressure history |

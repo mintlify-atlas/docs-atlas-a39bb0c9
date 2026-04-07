@@ -1,0 +1,106 @@
+---
+title: "Clouds"
+description: "Identify and log cloud types to improve offline weather predictions and understand current atmospheric conditions."
+---
+
+The Clouds tool helps you track and interpret weather patterns by identifying and logging clouds. If your phone has a barometer, Trail Sense merges cloud observations with pressure readings to improve the predictions shown in the [Weather tool](/tools/weather).
+
+## Cloud log
+
+The cloud log shows the last 48 hours of cloud observations. Each row displays:
+
+- **Observation time** — when the cloud was logged
+- **Cloud type** — the identified cloud name
+- **Weather indications** — a brief summary of what this cloud type typically signals
+
+Tap a row to see full details, including:
+
+- A description of the cloud type
+- Possible weather outcomes
+- Precipitation chances
+- Common precipitation types associated with that cloud
+
+To delete an observation, tap the **menu button** on the right side of the row. Tap the cloud image thumbnail to view a larger version.
+
+## Logging a cloud
+
+Tap the **+** button at the bottom-right to add a new observation. You can either photograph the cloud or identify it manually.
+
+<Tabs>
+  <Tab title="Automatic identification">
+    <Steps>
+      <Step title="Capture or select an image">
+        Choose **Camera** to take a photo, or **Files** to select an existing image from your device.
+      </Step>
+      <Step title="Review the identification">
+        Trail Sense analyzes the image and displays its confidence level for each cloud type. The most likely type(s) are selected by default.
+      </Step>
+      <Step title="Adjust if needed">
+        Use the checkboxes to select or deselect cloud types. You can also tap the time at the top to adjust the observation timestamp.
+      </Step>
+      <Step title="Save the observation">
+        Tap the **checkmark** button at the top-right to save.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Manual identification">
+    <Steps>
+      <Step title="Open the cloud type list">
+        Tap the **+** button and choose manual identification.
+      </Step>
+      <Step title="Select cloud types">
+        Use the checkboxes to select the cloud type(s) you observe. You can also adjust the observation time by tapping the time shown at the top.
+      </Step>
+      <Step title="Save the observation">
+        Tap the **checkmark** button at the top-right to save.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Cloud types and weather significance
+
+Different cloud types signal different weather conditions. Trail Sense uses your logged cloud observations to refine weather predictions in the Weather tool.
+
+<AccordionGroup>
+  <Accordion title="High-altitude clouds">
+    - **Cirrus** — Thin, wispy ice-crystal clouds. Often the first sign of an approaching warm front and possible rain within 24–48 hours.
+    - **Cirrostratus** — A thin sheet of high cloud that often creates a halo around the sun or moon. Typically precedes rain or snow by 12–24 hours.
+    - **Cirrocumulus** — Small, rippled high-altitude clouds. Often indicates fair weather but can signal an approaching front.
+  </Accordion>
+  <Accordion title="Mid-altitude clouds">
+    - **Altocumulus** — Gray or white patchy clouds at medium altitude. "Mackerel sky" patterns may indicate a change in weather.
+    - **Altostratus** — A gray or blue-gray sheet covering the sky. Often precedes continuous rain or snow.
+  </Accordion>
+  <Accordion title="Low-altitude clouds">
+    - **Stratus** — Uniform, low gray layer. Associated with drizzle and overcast conditions.
+    - **Stratocumulus** — Low, lumpy cloud cover. Common and usually brings light rain at most.
+    - **Nimbostratus** — Dark, thick cloud layer bringing steady, prolonged rain or snow.
+  </Accordion>
+  <Accordion title="Vertical development clouds">
+    - **Cumulus** — Puffy fair-weather clouds with flat bases. Indicate stable conditions when small and isolated.
+    - **Cumulonimbus** — Tall, anvil-shaped storm clouds. Indicate thunderstorms, heavy rain, hail, and strong winds. Seek shelter immediately.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+  If you observe cumulonimbus clouds (tall, anvil-shaped storm clouds with a dark base), seek shelter immediately. These indicate active thunderstorm conditions regardless of what the pressure forecast shows.
+</Warning>
+
+## How cloud data affects weather prediction
+
+The [Weather tool](/tools/weather) uses your most recently logged cloud observation alongside barometric pressure history to generate its forecast. Clouds help identify:
+
+- **Approaching fronts** — certain cloud sequences (cirrus → cirrostratus → altostratus → nimbostratus) indicate an incoming warm front
+- **Storm timing** — if a weather front is detected from cloud observations, Trail Sense can show a more precise time estimate for when conditions will change
+
+<Tip>
+  Log clouds every time you notice a change in sky conditions. More frequent observations improve the accuracy of weather predictions in the Weather tool.
+</Tip>
+
+## Quick action
+
+You can add a **Cloud Scanner** quick action to any tab via that tab's settings.
+
+- **Tap** the quick action button to open your camera and photograph a cloud for identification.
+- **Long press** the button to open the full Clouds tool.

@@ -1,0 +1,226 @@
+---
+title: "Map Layer Plugins"
+description: "Add custom GeoJSON vector or raster tile layers to the Trail Sense map."
+---
+
+Map layer plugins let external Android apps contribute additional layers to the Trail Sense map. Trail Sense invokes the plugin when it determines more data is needed, and the plugin returns data in a defined format. Two layer types are supported: GeoJSON (vector geometry) and Tiles (raster images).
+
+<Warning>
+  Map layer plugins are not yet available and are still experimental. The contracts described on this page reflect the planned design and may change before the official plugin release.
+</Warning>
+
+## GeoJSON plugins
+
+GeoJSON plugins return vector geometry — points, lines, and polygons — that Trail Sense renders on the map. Use this type when you want to display named locations, paths, boundaries, or any other geographic feature with custom styling.
+
+All standard GeoJSON geometry types are supported. `GeometryCollection` is not recommended because feature properties vary by geometry type. Trail Sense flattens `Multi*` geometry types into their base type (for example, `MultiPoint` becomes individual `Point` features), so use the property schema for the base type.
+
+If a feature has `isClickable: true` and a `name` property, Trail Sense may display the name when the user selects the feature. Users may also be able to show names on the map depending on their settings.
+
+### Request contract
+
+Trail Sense requests a geographic region to load. The region is snapped to tile boundaries. Trail Sense requests the entire region when it changes — not just the new area — so your plugin should cache responses to avoid redundant work.
+
+A future option will let you declare that your data source does not vary by region (for example, a plugin that returns GeoJSON for the entire world). In that case, Trail Sense will only call your plugin once.
+
+### Response contract
+
+The response body must be valid [GeoJSON](https://geojson.org/). All geometry types are supported.
+
+Feature properties control how Trail Sense renders each feature. The schemas below describe all supported properties for each geometry type. Additional properties are allowed and ignored by Trail Sense.
+
+#### Point properties
+
+Used for `Point` geometries. Renders a marker on the map.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Trail Sense Point Feature Properties",
+  "properties": {
+    "name": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "The name of the feature. Depending on user settings this may be displayed on the map or when selected."
+    },
+    "color": {
+      "type": "integer",
+      "default": 0,
+      "description": "The Android compatible ARGB color int of the marker fill."
+    },
+    "strokeColor": {
+      "type": ["integer", "null"],
+      "default": null,
+      "description": "The Android compatible ARGB color int of the stroke."
+    },
+    "strokeWeight": {
+      "type": "number",
+      "default": 0.5,
+      "description": "The stroke weight in dp."
+    },
+    "size": {
+      "type": "number",
+      "default": 12,
+      "description": "The size of the marker in the units of sizeUnit."
+    },
+    "sizeUnit": {
+      "type": "string",
+      "enum": ["px", "dp", "m"],
+      "default": "dp",
+      "description": "The size unit of the marker. px = pixels, dp = density pixels, m = meters"
+    },
+    "icon": {
+      "type": ["integer", "null"],
+      "default": null,
+      "description": "The ID of the icon to use. A full list of icons can be found in BeaconIcon.kt. This may be transitioned over to strings before the official plugin support is released."
+    },
+    "iconSize": {
+      "type": "number",
+      "description": "The size of the icon in dp. Default: same as size property."
+    },
+    "iconColor": {
+      "type": "integer",
+      "default": -16777216,
+      "description": "The Android compatible ARGB color int of the icon."
+    },
+    "markerShape": {
+      "type": "string",
+      "enum": ["circle", "none"],
+      "description": "The shape of the marker. Default: 'circle' if icon is not provided, else 'none'. When 'none', only the icon is rendered."
+    },
+    "isClickable": {
+      "type": "boolean",
+      "default": false,
+      "description": "A boolean that indicates if the feature should be clickable."
+    },
+    "opacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 255,
+      "description": "The opacity of the feature (between 0 and 255)."
+    }
+  },
+  "additionalProperties": true
+}
+```
+
+#### LineString properties
+
+Used for `LineString` geometries. Renders a styled line on the map.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Trail Sense LineString Feature Properties",
+  "properties": {
+    "name": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "The name of the feature. Depending on user settings this may be displayed on the map or when selected."
+    },
+    "lineStyle": {
+      "type": "string",
+      "enum": ["solid", "dotted", "arrow", "dashed", "square", "diamond", "cross"],
+      "default": "solid",
+      "description": "The style of the line."
+    },
+    "color": {
+      "type": "integer",
+      "default": 0,
+      "description": "The Android compatible ARGB color int of the line."
+    },
+    "strokeWeight": {
+      "type": "number",
+      "default": 2.25,
+      "description": "The stroke weight in dp."
+    },
+    "isClickable": {
+      "type": "boolean",
+      "default": false,
+      "description": "A boolean that indicates if the feature should be clickable."
+    },
+    "opacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 255,
+      "description": "The opacity of the feature (between 0 and 255)."
+    }
+  },
+  "additionalProperties": true
+}
+```
+
+#### Polygon properties
+
+Used for `Polygon` geometries. Renders a filled shape with an optional stroke.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Trail Sense Polygon Feature Properties",
+  "properties": {
+    "name": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "The name of the feature. Depending on user settings this may be displayed on the map or when selected."
+    },
+    "color": {
+      "type": "integer",
+      "default": 0,
+      "description": "The Android compatible ARGB color int of the fill."
+    },
+    "strokeColor": {
+      "type": ["integer", "null"],
+      "default": null,
+      "description": "The Android compatible ARGB color int of the stroke."
+    },
+    "strokeWeight": {
+      "type": "number",
+      "default": 0,
+      "description": "The stroke weight in dp."
+    },
+    "isClickable": {
+      "type": "boolean",
+      "default": false,
+      "description": "A boolean that indicates if the feature should be clickable."
+    },
+    "opacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "default": 255,
+      "description": "The opacity of the feature (between 0 and 255)."
+    }
+  },
+  "additionalProperties": true
+}
+```
+
+---
+
+## Tile plugins
+
+Tile plugins return raster image data that Trail Sense composites onto the map as a layer. Use this type for satellite imagery, custom raster overlays, heatmaps, or any image-based map data.
+
+### Request contract
+
+Trail Sense requests a specific map tile identified by its `x`, `y`, and `z` (zoom level) coordinates, following the standard slippy map tile convention.
+
+### Response contract
+
+The response body must be a bitmap image with the following constraints:
+
+- Maximum size: **256×256 pixels**
+- Pixel format: **ARGB_8888**
+- Tiles smaller than 256×256 will be rescaled by Trail Sense to fit the tile slot
+
+Use the alpha channel to make portions of your tile transparent, allowing the base map to show through underneath.
+
+<Note>
+  A mechanism to signal that no tile is available for a given coordinate is still being designed. Check the source code or plugin release notes for the final contract.
+</Note>
